@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="행동 규칙을 설계하고 인공사회의 창발 현상을 관찰하는 시뮬레이션 실험실">
+<title>AI보다 좋은 사회 만들기 | ALGO WORLD</title>
+<style>
+:root{color-scheme:dark;--bg:#0a100f;--surface:#101a19;--surface2:#142220;--line:#263c37;--text:#e5eee9;--muted:#a0b4aa;--mint:#99f5bc;--amber:#ffd28c;--red:#fa9b95;--blue:#80bafc;--violet:#c4a1f4;--r:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif}button,select,input{font:inherit}button,select,input{color:var(--text);background:#142320;border:1px solid var(--line);border-radius:8px}button{cursor:pointer;padding:9px 13px;font-weight:650;transition:background .16s,border-color .16s}button:hover{background:#22382f;border-color:#5a8872}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button:disabled{opacity:.4;cursor:not-allowed}button.primary{color:#0c2117;background:var(--mint);border-color:var(--mint)}button.primary:hover{background:#c4ffda}button.alert{color:var(--red)}button.tiny{padding:5px 9px;font-size:13px}select,input{padding:8px;min-width:0;width:100%}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8da99c 50%),linear-gradient(135deg,#8da99c 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 9px) 50%;background-size:4px 4px;background-repeat:no-repeat;padding-right:23px}header{height:69px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 27px;gap:12px;position:sticky;top:0;background:#0a100ff0;backdrop-filter:blur(14px);z-index:4}.brand{display:flex;align-items:center;gap:13px}.mark{width:35px;height:35px;border:1px solid #558e69;border-radius:9px;display:grid;place-items:center;color:var(--mint);font-size:24px;box-shadow:inset 0 0 16px #99f5bc16}.brand h1{font-size:19px;letter-spacing:.15em;margin:0;font-weight:800}.brand small{font-size:12px;letter-spacing:.03em;color:var(--muted)}.headright{display:flex;align-items:center;gap:10px}.tag{font:12px/1.5 ui-monospace,monospace;color:#c0d8c8;border:1px solid var(--line);border-radius:40px;padding:5px 10px;white-space:nowrap}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:6px}.layout{max-width:1580px;margin:auto;padding:23px 26px 40px;display:grid;grid-template-columns:minmax(285px,340px) minmax(0,1fr);gap:20px}.sidebar,.main{min-width:0;display:flex;flex-direction:column;gap:17px}#editor{scroll-margin-top:85px}#editJump{display:none}.intro{padding:4px 0 1px}.eyebrow{font:12px ui-monospace,monospace;color:var(--mint);letter-spacing:.14em;text-transform:uppercase}.intro h2{font-size:27px;letter-spacing:-.065em;line-height:1.2;margin:7px 0 6px}.intro p{color:var(--muted);margin:0;font-size:14px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}.pad{padding:16px}.section-header{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-bottom:13px}.section-header h3{margin:0;font-size:16px;letter-spacing:-.03em}.subtle{color:var(--muted);font-size:13px}.field-label{display:block;color:var(--muted);font-size:13px;margin:0 0 6px}.presets{display:grid;grid-template-columns:1fr 1fr;gap:7px}.preset{font-size:13px;padding:10px 7px;text-align:left;line-height:1.3}.preset span{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:3px}.preset.active{border-color:#73ba93;background:#1b3629;color:var(--mint)}.rule-list{display:grid;gap:8px;margin:12px 0}.rule{border:1px solid var(--line);background:#0d1715;border-radius:10px;padding:10px;display:grid;grid-template-columns:1fr auto;gap:5px;align-items:start}.rule .if{color:var(--amber);font:10px ui-monospace,monospace;letter-spacing:.1em}.rule .then{color:var(--mint);font:10px ui-monospace,monospace;letter-spacing:.1em}.rule .rule-text{font-size:14px;font-weight:610;letter-spacing:-.025em;margin:2px 0}.rule .rbuttons{display:flex;flex-direction:column;gap:4px}.rule .rbuttons button{font-size:11px;padding:1px 7px}.rule-form{padding-top:13px;border-top:1px solid var(--line);display:grid;gap:8px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.full{width:100%}.hint{padding:10px;background:#1a2922;border-radius:8px;font-size:12px;color:#c0d2c4;margin-top:9px}.topline{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}.topline h2{font-size:25px;letter-spacing:-.04em;margin:0 0 3px}.topline p{margin:0;color:var(--muted);font-size:13px}.toolbar{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end;align-items:center}.toolbar button{padding:9px 12px}.toolbar select{width:auto;padding:8px 25px 8px 10px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.metric{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 13px}.metric .label{font-size:13px;color:var(--muted);display:flex;gap:7px;align-items:center}.metric strong{display:block;font:700 clamp(23px,3vw,34px)/1.2 ui-monospace,monospace;letter-spacing:-.06em;margin:5px 0 2px}.metric small{font-size:12px;color:var(--muted)}.world-head{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;border-bottom:1px solid var(--line);gap:8px}.world-head .title{font-weight:700;display:flex;gap:9px;align-items:center}.world-head .title span{color:var(--muted);font-weight:400;font-size:12px}.world-header-right{display:flex;align-items:center;gap:9px}.tabgroup{display:flex;background:#0b1512;border:1px solid var(--line);border-radius:8px;padding:3px;gap:2px}.tabgroup button{border:0;background:transparent;font-size:12px;padding:5px 9px;color:var(--muted)}.tabgroup button.active{background:#254033;color:var(--mint)}.world-container{display:grid;grid-template-columns:1fr;min-width:0}.world-container.compare{grid-template-columns:1fr 1fr}.world-view{position:relative;min-width:0}.world-view+ .world-view{border-left:1px solid var(--line)}.world-view canvas{width:100%;height:auto;aspect-ratio: 1.55;display:block;background:#0b1512;cursor:crosshair}.world-label{position:absolute;top:10px;left:10px;background:#09130edc;border:1px solid #41634e;padding:5px 8px;border-radius:6px;font-size:12px;color:#d0e6d5;pointer-events:none}.world-label b{color:var(--mint)}.world-label.base b{color:var(--blue)}.world-foot{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;padding:10px 15px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.legend{display:flex;align-items:center;gap:11px;flex-wrap:wrap}.legend span{display:flex;gap:5px;align-items:center;white-space:nowrap}.swatch{display:inline-block;width:9px;height:9px;border-radius:50%}.sq{border-radius:2px}.bottom{display:grid;grid-template-columns:1.4fr 1fr;gap:13px}.chart-panel,.inspect{min-width:0}.chartwrap{position:relative;height:190px}.chartwrap canvas{width:100%;height:100%;display:block}.inspect .detail{min-height:165px}.detail h4{margin:6px 0;color:var(--mint);font-size:17px}.detail p{margin:4px 0;color:var(--muted);font-size:13px}.detail .traits{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.trait{background:#142320;padding:7px;border-radius:7px;font-size:12px;color:var(--muted)}.trait strong{display:block;color:var(--text);font-size:15px}.action-line{color:var(--amber)!important}.log{max-height:175px;overflow-y:auto;display:grid;gap:6px}.log-row{display:grid;grid-template-columns:60px 1fr;gap:7px;font-size:13px;border-top:1px solid #243b32;padding:7px 0}.log-row time{color:#91b3a0;font:12px ui-monospace,monospace}.log-row span{color:#cdded5}.experiment{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.result{border:1px solid var(--line);padding:12px;border-radius:9px}.result strong{font:700 23px ui-monospace,monospace;display:block}.result .subtle{font-size:12px}.reporttext{font-size:14px;line-height:1.7;color:#c2d8c8;padding:11px;border-radius:8px;background:#172b22}.toggle-row{display:flex;gap:6px;flex-wrap:wrap}.toggle-row button{font-size:12px;flex:1}.world-view[hidden],#comparePanel[hidden]{display:none!important}dialog{background:#12201b;color:var(--text);border:1px solid #365947;border-radius:16px;padding:22px;max-width:min(630px,calc(100% - 32px));max-height:85vh;overflow:auto}dialog::backdrop{background:#020806c9}dialog h2{margin:0 0 12px}dialog p,dialog li{color:var(--muted)}dialog li{margin:7px 0}.dialog-foot{display:flex;justify-content:flex-end}.error{color:var(--red);font-size:13px}.notice{position:fixed;bottom:20px;right:20px;z-index:10;background:#244332;border:1px solid #76ba90;padding:12px 18px;border-radius:9px;max-width:calc(100% - 40px);color:#d8ffe4;box-shadow:0 12px 50px #0007;display:none}.footer{font-size:12px;color:var(--muted);margin-top:3px}.mini-legend{display:flex;flex-wrap:wrap;gap:11px;margin:0 0 5px;color:var(--muted);font-size:12px}
+@media(max-width:1050px){.layout{grid-template-columns:minmax(250px,300px) minmax(0,1fr);padding:17px 15px;gap:13px}.bottom{grid-template-columns:1fr}.topline{align-items:flex-start;flex-direction:column}.toolbar{justify-content:flex-start}.metric{padding:10px}.metrics{gap:6px}.headright .tag{display:none}}
+@media(max-width:740px){header{position:static;padding:0 15px;height:65px}.brand h1{font-size:16px}.brand small{font-size:11px}.headright button{padding:7px 9px;font-size:12px}.layout{display:flex;flex-direction:column;padding:13px 10px 30px;gap:15px}.main{order:0;gap:12px}#editJump{display:inline-block}.sidebar{order:1;gap:12px}.intro{display:none}.metrics{grid-template-columns:repeat(2,1fr)}.metric strong{font-size:27px}.world-head{padding:10px}.world-head .title span{display:none}.world-container.compare{grid-template-columns:1fr}.world-view+.world-view{border-left:0;border-top:1px solid var(--line)}.world-view canvas{aspect-ratio:1.45}.bottom{gap:10px}.topline h2{font-size:23px}.toolbar{width:100%;gap:6px}.toolbar button{padding:9px 10px}.world-header-right{gap:3px}.world-head .title{font-size:13px}.world-foot{padding:9px 10px}.pad{padding:13px}.presets{grid-template-columns:1fr 1fr}.tabgroup button{padding:5px 7px}.experiment{gap:7px}}
+
+.world-view canvas{aspect-ratio:1.55;image-rendering:auto}
+.activity-cell.eat strong{color:#ffb365}.world-label{top:12px;left:12px;font-size:13px;padding:7px 10px}
+.map-activity{position:relative;background:#0c1915;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border-top:1px solid #2b4437;padding:0}
+.activity-cell{padding:9px 8px;background:#11211a;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:5px}
+.activity-cell span{font-size:11px;color:#b2c8ba;white-space:nowrap}.activity-cell strong{font:700 16px ui-monospace,monospace;letter-spacing:-.04em}
+.activity-cell.move strong{color:#a8dcff}.activity-cell.gather strong{color:#f8cf7b}.activity-cell.share strong{color:#a3f8ca}.activity-cell.steal strong{color:#ff958b}.activity-cell.birth strong{color:#d1b3ff}.activity-cell.death strong{color:#ff8e8e}
+.activity-caption{padding:7px 12px;background:#101d17;font-size:12px;color:#a8bfb0;border-top:1px solid #263c37;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.activity-caption strong{color:#e7f6eb;font-weight:650}
+.event-legend{border-top:1px solid var(--line);padding:9px 15px;display:flex;gap:13px;align-items:center;flex-wrap:wrap;font-size:12px;color:#b7cbbd}
+.event-legend span{display:flex;align-items:center;gap:5px}.event-line{width:18px;height:3px;border-radius:8px;display:inline-block}.event-ring{width:11px;height:11px;border:2px solid;display:inline-block;border-radius:50%}
+.motion-toggle{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);white-space:nowrap}.motion-toggle input{width:auto;accent-color:var(--mint)}
+@media(max-width:1050px){.map-activity{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:740px){.world-view canvas{aspect-ratio:1.34}.activity-cell{padding:8px 7px}.activity-cell span{font-size:12px}.activity-cell strong{font-size:17px}.map-activity{grid-template-columns:repeat(3,minmax(0,1fr))}.event-legend{gap:8px;padding:8px 10px;font-size:11px}.world-label{font-size:11px;padding:5px 7px;top:7px;left:7px}.motion-toggle{font-size:11px}.activity-caption{font-size:11px}}
+
+/* The comparison workspace gives each experiment its own adjacent controls. */
+.layout.compare-layout{grid-template-columns:minmax(0,1fr);max-width:1560px}
+.layout.compare-layout>.sidebar{display:none}
+.layout.compare-layout .main{gap:15px}
+.layout.compare-layout .metrics{display:none}
+.layout.compare-layout #editJump{display:none}
+.compare-setup{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:13px 16px;background:#11201a;border:1px solid var(--line);border-radius:12px}
+.compare-setup .setup-copy{flex:1;min-width:195px;align-self:center}
+.compare-setup .setup-copy strong{display:block;font-size:16px}.compare-setup .setup-copy span{font-size:13px;color:var(--muted)}
+.compare-setup .setup-field{width:130px;min-width:98px}
+.compare-setup[hidden],.local-controls[hidden]{display:none!important}
+.world-container.compare{align-items:start}.world-view{position:relative}
+.world-stage{position:relative}.world-stage .world-label{top:10px;left:10px}
+.world-stage .world-label b{margin-right:2px}
+.live-caption{background:#0b1813;border-top:1px solid #355242;padding:13px 16px;min-height:111px;display:flex;flex-direction:column;gap:5px}
+.caption-head{display:flex;justify-content:space-between;align-items:center;gap:7px;color:var(--muted);font-size:12px}
+.caption-head strong{color:var(--mint);font-size:12px;letter-spacing:.02em}
+.live-caption.base .caption-head strong{color:var(--blue)}
+.caption-main{font-size:16px;font-weight:650;line-height:1.45;letter-spacing:-.025em;color:#e7f6ea;min-height:23px}
+.caption-example{font-size:13px;line-height:1.4;color:#b1c8b9;min-height:18px}
+.live-caption .caption-main[data-kind="share"]{color:#b2ffd0}.live-caption .caption-main[data-kind="steal"]{color:#ffb1a8}.live-caption .caption-main[data-kind="birth"]{color:#d5baff}
+.local-controls{padding:14px 16px;background:#14231d;border-top:1px solid #355242}
+.local-controls-title{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:9px}
+.local-controls-title h4{font-size:17px;margin:0;color:var(--mint);letter-spacing:-.025em}.local-controls.base .local-controls-title h4{color:var(--blue)}
+.local-controls-title span{font-size:12px;color:var(--muted)}
+.local-basic{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.local-basic select{font-size:14px;padding:9px 25px 9px 8px}
+.local-controls details{margin-top:10px;border:1px solid #365143;border-radius:9px;background:#101b16}
+.local-controls summary{cursor:pointer;padding:11px 12px;font-size:14px;font-weight:650;color:#d3e4d8}
+.local-controls summary::marker{color:#94b79e}
+.local-inner{padding:0 11px 12px}.local-inner .rule-list{margin:8px 0;max-height:330px;overflow-y:auto}.local-inner .rule{padding:9px}
+.local-inner .rule-text{font-size:13px}.local-inner .rule-form{padding-top:9px}
+.local-inner .form-row button{font-size:13px}
+.local-inner select{font-size:14px}
+.local-inner .error{margin-top:5px}.local-hint{font-size:12px;color:var(--muted);margin:7px 0 0}
+.world-container.compare .world-view canvas{aspect-ratio:1.7}
+.world-container.compare .world-view+.world-view{border-left:1px solid var(--line)}
+.world-container.compare .activity-cell{padding:8px 10px}.world-container.compare .map-activity{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:740px){
+ .layout.compare-layout{display:flex;padding:10px}.layout.compare-layout .main{gap:11px}
+ .compare-setup{padding:11px;gap:8px}.compare-setup .setup-copy{width:100%;flex-basis:100%}.compare-setup .setup-field{flex:1;width:auto}.compare-setup button{padding:9px 10px;font-size:13px}
+ .world-container.compare .world-view+.world-view{border-left:0;border-top:3px solid #547861}
+ .world-container.compare .world-view canvas{aspect-ratio:1.35}.world-container.compare .map-activity{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .local-controls{padding:12px}.local-controls-title h4{font-size:16px}.local-controls-title span{font-size:11px}.local-basic{gap:7px}
+ .live-caption{padding:11px 12px;min-height:108px}.caption-main{font-size:15px}.caption-example{font-size:12px}
+}
+
+/* Paired comparison: maps, their attached editors, subtitles, and activity share aligned rows. */
+.world-container.compare{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ grid-template-rows:auto auto auto auto auto;gap:0;align-items:stretch;
+}
+.world-container.compare>.world-view{display:contents}
+.world-container.compare>.world-view[hidden]{display:none!important}
+.world-container.compare .world-a>.world-stage{grid-column:1;grid-row:1}
+.world-container.compare .world-b>.world-stage{grid-column:2;grid-row:1}
+.world-container.compare .world-a>.local-controls{grid-column:1;grid-row:2}
+.world-container.compare .world-b>.local-controls{grid-column:2;grid-row:2}
+.world-container.compare .world-a>.live-caption{grid-column:1;grid-row:3}
+.world-container.compare .world-b>.live-caption{grid-column:2;grid-row:3}
+.world-container.compare .world-a>.activity-caption{grid-column:1;grid-row:4}
+.world-container.compare .world-b>.activity-caption{grid-column:2;grid-row:4}
+.world-container.compare .world-a>.map-activity{grid-column:1;grid-row:5}
+.world-container.compare .world-b>.map-activity{grid-column:2;grid-row:5}
+.world-container.compare .world-b>*{border-left:1px solid #526e5e}
+.world-container.compare .world-stage{overflow:hidden;min-width:0}
+.world-container.compare .world-stage canvas{display:block;width:100%;height:auto;aspect-ratio:1.55}
+.world-container.compare .world-label{max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.world-container.compare .local-controls{margin:0;padding:10px 14px 12px;border-top:2px solid #75c995;min-width:0}
+.world-container.compare .local-controls.base{border-top-color:#80bafc}
+.world-container.compare .local-controls-title{margin-bottom:7px}
+.world-container.compare .local-controls-title h4{font-size:16px}
+.world-container.compare .local-basic{gap:8px}
+.world-container.compare .local-basic select{min-width:0;max-width:100%}
+.world-container.compare .local-basic .field-label{margin-bottom:4px}
+.world-container.compare .local-controls details{margin-top:8px}
+.world-container.compare .local-controls summary{padding:8px 10px}
+.world-container.compare .live-caption{min-width:0;min-height:90px}
+.world-container.compare .activity-caption{min-width:0}
+.world-container.compare .activity-cell{min-width:0}
+@media(max-width:740px){
+ .layout.compare-layout{padding:8px}
+ .layout.compare-layout .main{gap:9px}
+ .layout.compare-layout .compare-setup{padding:10px;gap:7px}
+ .layout.compare-layout .compare-setup .setup-copy span{font-size:12px}
+ .layout.compare-layout .compare-setup .setup-field{min-width:86px}
+ .layout.compare-layout .compare-setup button{font-size:12px;padding:9px 7px}
+ .world-container.compare{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .world-container.compare .world-stage canvas{aspect-ratio:1.5}
+ .world-container.compare .world-stage .world-label{top:5px;left:5px;font-size:10px;padding:4px 5px;max-width:calc(100% - 10px)}
+ .world-container.compare .local-controls{padding:8px 7px 9px}
+ .world-container.compare .local-controls-title{margin-bottom:6px}
+ .world-container.compare .local-controls-title h4{font-size:15px}
+ .world-container.compare .local-basic{grid-template-columns:minmax(0,1fr);gap:6px}
+ .world-container.compare .local-basic .field-label{font-size:12px;margin-bottom:3px}
+ .world-container.compare .local-basic select{font-size:14px;padding:7px 22px 7px 7px;min-height:36px}
+ .world-container.compare .local-controls summary{font-size:12px;padding:8px 5px;white-space:normal}
+ .world-container.compare .local-inner{padding:0 5px 8px}
+ .world-container.compare .local-inner .rule{padding:5px;grid-template-columns:minmax(0,1fr)}
+ .world-container.compare .local-inner .rbuttons{display:flex;justify-content:flex-end;gap:3px}
+ .world-container.compare .local-inner .rbuttons button{padding:4px 7px}
+ .world-container.compare .local-inner .form-row{grid-template-columns:minmax(0,1fr)}
+ .world-container.compare .local-inner select{font-size:13px;padding:7px 20px 7px 5px}
+ .world-container.compare .live-caption{padding:9px 7px;min-height:113px}
+ .world-container.compare .caption-head{display:flex;flex-wrap:wrap;gap:2px 6px}
+ .world-container.compare .caption-head strong{font-size:11px}
+ .world-container.compare .caption-head span{font-size:10px}
+ .world-container.compare .caption-main{font-size:14px;line-height:1.45}
+ .world-container.compare .caption-example{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+ .world-container.compare .activity-caption{padding:6px 7px;flex-wrap:wrap;gap:1px}
+ .world-container.compare .map-activity{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .world-container.compare .activity-cell{padding:6px 5px}
+ .world-container.compare .activity-cell span{font-size:10px}
+ .world-container.compare .activity-cell strong{font-size:14px}
+}
+
+/* Mission control: a playable scenario built on the same deterministic simulation. */
+.mission-shell{position:relative;overflow:hidden;border:1px solid #3d6b51;border-radius:18px;background:#10251b;box-shadow:0 13px 46px #020a0680}
+.mission-shell:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 88% 8%,#62e7ae24 0%,transparent 40%),repeating-linear-gradient(90deg,#a6f4bd06 0 1px,transparent 1px 36px),repeating-linear-gradient(0deg,#a6f4bd06 0 1px,transparent 1px 36px)}
+.mission-landing,.mission-active{position:relative;padding:22px}
+.mission-landing{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center}
+.mission-landing[hidden],.mission-active[hidden],#missionResult[hidden],#missionPending[hidden]{display:none!important}
+.mission-kicker{color:#a3f2bb;font:700 12px ui-monospace,monospace;letter-spacing:.13em;margin-bottom:7px}
+.mission-landing h2{font-size:clamp(27px,3.7vw,42px);font-weight:850;letter-spacing:-.065em;line-height:1.12;margin:0 0 10px}
+.mission-landing p{margin:0;color:#bfd8c8;font-size:15px;line-height:1.58}
+.mission-hero-choices{background:#0a1712bd;border:1px solid #405d49;border-radius:13px;padding:14px;display:grid;gap:9px;min-width:0}
+.mission-hero-choices label{font-size:12px;color:#b8d2bf}
+.mission-hero-choices select{font-size:15px;font-weight:650;min-height:43px}
+.mission-objective-preview{font-size:13px;line-height:1.45;color:#c5dfcc;min-height:36px}
+.mission-primary{background:#a4f7bd!important;color:#0d2718!important;border-color:#bbffd1!important;font-size:15px;padding:11px 17px!important;min-height:44px}
+.mission-primary:hover{background:#d4ffdf!important}
+.mission-mode-note{color:#96b7a3;font-size:12px;margin-top:8px!important}
+.mission-active{padding:15px 17px;display:grid;gap:11px}
+.mission-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mission-top h3{font-size:21px;margin:0;letter-spacing:-.04em}.mission-top .mission-kicker{margin:0 0 2px;font-size:11px}
+.mission-budget{border:1px solid #9b8146;border-radius:9px;background:#392c17;color:#ffdf9a;padding:7px 11px;font-size:12px;text-align:right;white-space:nowrap}
+.mission-budget strong{font:800 20px ui-monospace,monospace;margin-left:5px}
+.mission-progress{display:grid;gap:5px}
+.mission-progress-top{display:flex;justify-content:space-between;color:#c5dcce;font-size:13px;gap:8px}
+.mission-track{height:9px;background:#091a10;border-radius:12px;border:1px solid #345a40;overflow:hidden}
+.mission-fill{height:100%;background:linear-gradient(90deg,#529d69,#b4ffcb);width:0;transition:width .25s}
+.mission-stops{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.mission-stop{background:#0b1a12;border:1px solid #31543a;padding:7px 5px;border-radius:8px;text-align:center;color:#a8c4ae;font-size:11px;line-height:1.33}
+.mission-stop b{color:#d7eddb;display:block;font:700 12px ui-monospace,monospace}
+.mission-stop.done{border-color:#7dca91;color:#b4efc4;background:#203a24}
+.mission-stop.pending{border-color:#e3a264;color:#ffe0ad;background:#3a281b}
+.mission-objectives{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.mission-goal{background:#0c1c13;border:1px solid #345540;border-radius:10px;padding:10px;min-width:0}
+.mission-goal label{font-size:12px;color:#b7d1bf;display:block}
+.mission-goal strong{font:800 clamp(19px,3vw,28px)/1.15 ui-monospace,monospace;color:#e4f8e8;display:block;margin:4px 0}
+.mission-goal small{display:block;color:#a5c3af;font-size:11px}.mission-goal.ok{border-color:#6db783}.mission-goal.ok strong{color:#b4ffc6}
+.mission-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.mission-actions button{min-height:38px}.mission-actions .mission-primary{flex:1}
+.mission-pending{background:#33231a;border:1px solid #ac7342;border-radius:11px;padding:11px;color:#ffdcad;display:flex;align-items:center;gap:9px;justify-content:space-between}
+.mission-pending strong{font-size:15px}.mission-pending span{display:block;color:#e8bc96;font-size:12px}
+.mission-result{background:#193324;border:1px solid #5d9f70;border-radius:12px;padding:14px}
+.mission-result h4{font-size:21px;color:#b8ffca;margin:0 0 5px}.mission-result p{margin:0;color:#c4dbca;font-size:14px}
+.mission-last{font-size:13px;color:#bbd5c2;line-height:1.55;margin:0}
+.crisis-dialog{width:min(660px,calc(100% - 24px));padding:0!important;max-height:90vh;border-color:#b18a54!important}
+.crisis-head{padding:19px 20px;background:linear-gradient(110deg,#4a2f1a,#1d2118);border-bottom:1px solid #ad804a}
+.crisis-head .mission-kicker{color:#ffcf87}.crisis-head h2{margin:0;font-size:25px;letter-spacing:-.035em}
+.crisis-head p{margin:7px 0 0!important;color:#eed0ac!important;line-height:1.5}
+.crisis-content{padding:14px 18px 18px;display:grid;gap:9px}
+.crisis-credit{display:flex;justify-content:space-between;gap:9px;color:#ebcc91;font-size:13px}
+.crisis-option{display:flex;align-items:center;justify-content:space-between;gap:13px;text-align:left;background:#14291d;border:1px solid #486a51;padding:13px;border-radius:11px;cursor:pointer}
+.crisis-option:hover{border-color:#a1e1ae;background:#203f29}.crisis-option strong{font-size:16px;color:#e7faeb;display:block}
+.crisis-option span{font-size:13px;color:#adc7b2;display:block;font-weight:400;margin-top:4px;line-height:1.4}
+.crisis-option em{font-size:14px;color:#ffdc96;font-style:normal;white-space:nowrap}
+.crisis-option:disabled{opacity:.45;cursor:not-allowed}.crisis-later{justify-self:end;background:transparent;color:#b8c7b9}
+.mission-readonly{opacity:.6}.mission-readonly select,.mission-readonly button{cursor:not-allowed}
+.world-container.compare .world-a>.world-stage{box-shadow:inset 0 0 0 1px #88ecab50}.world-container.compare .world-b>.world-stage{box-shadow:inset 0 0 0 1px #80bafc50}
+@media(max-width:740px){
+ .mission-landing{display:flex;flex-direction:column;align-items:stretch;gap:13px;padding:15px}
+ .mission-landing h2{font-size:30px;line-height:1.12;margin-bottom:7px}.mission-landing p{font-size:14px}
+ .mission-hero-choices{padding:11px;gap:7px}.mission-active{padding:12px;gap:9px}
+ .mission-hero-choices select{min-height:40px}
+ .mission-top h3{font-size:18px}.mission-budget{padding:5px 7px;font-size:11px}.mission-budget strong{font-size:18px}
+ .mission-stop{font-size:10px;padding:6px 3px}.mission-stop b{font-size:11px}
+ .mission-goal{padding:7px 5px}.mission-goal label{font-size:11px}.mission-goal strong{font-size:20px}.mission-goal small{font-size:10px}
+ .mission-actions button{font-size:12px;padding:8px}.mission-actions .mission-primary{font-size:13px!important;min-height:39px}
+ .crisis-head{padding:16px}.crisis-head h2{font-size:23px}.crisis-content{padding:12px}
+ .crisis-option{padding:11px;gap:7px}.crisis-option strong{font-size:15px}.crisis-option span{font-size:12px}
+}
+
+.social-rule-explain{border-left:2px solid #a9d9e8;padding:7px 8px;margin:6px 0 0;color:#cfdfd8;font-size:12px;line-height:1.5;background:#1a3027;border-radius:0 5px 5px 0}
+.social-rule-explain[hidden]{display:none!important}
+.social-inspect{background:#182b25;padding:7px 9px;border-radius:6px;color:#d6efdf!important;line-height:1.5}
+.caption-main[data-kind="social"]{color:#d9c7ff}
+.activity-cell.rps strong,.activity-cell.rpsDraw strong{color:#d6b4ff}.activity-cell.dilemma strong{color:#ffd08d}.activity-cell.trade strong{color:#7ed8ff}.activity-cell.split strong{color:#81e8ea}.activity-cell.joint strong{color:#a4e878}.activity-cell.vote strong{color:#f5a8e6}.activity-cell.repay strong{color:#86ffc1}.activity-cell.strength strong{color:#ffab85}
+.world-container.compare .activity-cell span{white-space:normal;line-height:1.25}
+
+/* Player versus simulation-based AI. */
+#missionPanel,#localControlsA{scroll-margin-top:84px}.duel-hero{display:flex;align-items:center;gap:8px;margin:12px 0}
+.duel-hero span{padding:5px 10px;border-radius:7px;font-weight:750;font-size:13px}
+.duel-human{color:var(--mint);background:#204d35;border:1px solid #5fae79}
+.duel-ai{color:#afd5ff;background:#1b354e;border:1px solid #588ebd}
+.duel-versus{color:#acc1b4;font:800 13px ui-monospace,monospace}
+.duel-board{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:8px;align-items:stretch}
+.duel-side{padding:13px 15px;border-radius:12px;border:1px solid #619c77;background:linear-gradient(135deg,#203d2a,#10251b);min-width:0}
+.duel-side.ai{border-color:#538bc1;background:linear-gradient(225deg,#1e3c56,#12212e)}
+.duel-side .duel-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;font-weight:750;color:var(--mint)}
+.duel-side.ai .duel-head{color:#afd5ff}
+.duel-side .duel-credit{font-size:12px;color:#d4e4d8;font-weight:600}
+.duel-score{display:flex;align-items:baseline;gap:4px;margin:4px 0 2px}
+.duel-score strong{font:850 clamp(32px,5vw,48px)/1.15 ui-monospace,monospace;letter-spacing:-.07em;color:var(--mint)}
+.duel-side.ai .duel-score strong{color:#afd5ff}
+.duel-score small{font-size:13px;color:#b2c9bc}
+.duel-scoretrack{height:7px;overflow:hidden;background:#081611;border-radius:20px;margin:4px 0 8px}
+.duel-scorefill{height:100%;width:0;background:var(--mint);border-radius:20px;transition:width .2s}
+.duel-side.ai .duel-scorefill{background:#80bafc}
+.duel-stats{font-size:13px;line-height:1.52;color:#d6e5da;overflow-wrap:anywhere}
+.duel-center{align-self:center;text-align:center;color:#d6e6dc;font:800 17px ui-monospace,monospace}
+.duel-lead{text-align:center;font-size:13px;font-weight:700;color:#d8e8de;margin:0}
+.ai-thinking{background:#111f2c;border:1px solid #3e6587;border-radius:10px;padding:12px;display:grid;gap:6px}
+.ai-thinking strong{color:#b4d8ff;font-size:14px}
+.ai-thinking p{margin:0;font-size:13px;color:#d3e2f2;line-height:1.5}
+.ai-thinking summary{font-size:13px;color:#a9c9e4;cursor:pointer}
+.ai-candidate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;font-size:13px;padding:5px 0;border-top:1px solid #2f475e;color:#b9c8d9}
+.ai-candidate.chosen{color:#b2edff;font-weight:700}
+.ai-candidate small{font-size:12px;color:#9ab8d3}
+.duel-goal-scores{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0}
+.duel-goal-scores strong{font:750 19px ui-monospace,monospace;margin:0}
+.duel-goal-scores .ai-value{color:#9fcfff}
+.duel-goal-scores span{color:#a7b9b0;font-size:11px}
+#missionResult.duel-loss{background:#252a3e;border-color:#7997ca}
+#missionResult.duel-loss h4{color:#bad6ff}
+.ai-local-note{font-size:13px;color:#b8d9fa;margin:8px 0 0;line-height:1.45}
+.ai-local-note[hidden]{display:none}
+@media(max-width:740px){
+ .duel-board{grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:5px}
+ .duel-side{padding:10px 8px}.duel-center{font-size:13px}.duel-side .duel-head{font-size:13px;gap:2px}.duel-side .duel-credit{font-size:11px}
+ .duel-score strong{font-size:34px}.duel-stats{font-size:12px}.duel-score small{font-size:11px}
+ .duel-goal-scores{gap:5px}.duel-goal-scores strong{font-size:16px}.ai-thinking{padding:9px}.ai-thinking p{font-size:13px}
+}
+
+/* Make rule priorities and the shared start control explicit on narrow screens. */
+.rule-priority{display:block;color:#b7cdbf;font-size:12px;font-weight:700;margin-bottom:5px}
+.rule .rbuttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0}
+.rule .rbuttons button{font-size:12px;line-height:1.2;padding:8px 4px;min-height:34px;white-space:nowrap}
+.rule .rbuttons button:last-child{color:#ffb3ac;border-color:#684843}
+.rule .rbuttons button:disabled{opacity:.4}
+.rule-list .rule,.world-container.compare .local-inner .rule{grid-template-columns:minmax(0,1fr)}
+.rule .rbuttons button:hover:not(:disabled){border-color:#79b393}
+.rule-help{font-size:13px;color:#b4c9ba;line-height:1.5;margin:0 0 5px}
+.rule-help b{color:#d9e8df}
+.local-controls.read-only .rbuttons,.local-controls.read-only .rule-form{display:none!important}
+.world-container.compare{grid-template-rows:auto auto auto auto auto auto}
+.world-container.compare .world-a>.live-caption,.world-container.compare .world-b>.live-caption{grid-row:4}
+.world-container.compare .world-a>.activity-caption,.world-container.compare .world-b>.activity-caption{grid-row:5}
+.world-container.compare .world-a>.map-activity,.world-container.compare .world-b>.map-activity{grid-row:6}
+.setup-startbar{grid-column:1/-1;grid-row:3;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:11px 14px;background:#152a1e;border-block:1px solid #4b7657;min-width:0}
+.setup-startbar[hidden]{display:none!important}
+.setup-startbar p{color:#c0d8c8;font-size:13px;margin:0;line-height:1.45}
+.setup-startbar p strong{display:block;font-size:15px;color:#eaffef}
+.setup-startbar .primary{font-size:16px;min-height:46px;flex:0 0 auto;padding:11px 22px;box-shadow:0 2px 12px #99f5bc20}
+#mapPanel{scroll-margin-top:80px}
+#sidebarStart{width:100%;margin-top:12px;min-height:46px;font-size:15px}
+@media(max-width:740px){
+ #mapPanel{scroll-margin-top:8px}
+ .world-container.compare .local-inner .rbuttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ .world-container.compare .local-inner .rbuttons button{padding:7px 0;font-size:12px;min-height:36px}
+ .world-container.compare .rule-help{font-size:12px}
+ .world-container.compare .rule-priority{font-size:11px}
+ .setup-startbar{align-items:stretch;flex-direction:column;gap:7px;padding:10px}
+ .setup-startbar p{font-size:12px;text-align:center}.setup-startbar p strong{font-size:13px}
+ .setup-startbar .primary{width:100%;font-size:16px;min-height:46px}
+}
+
+/* Interactive construction and a live match HUD. */
+.match-hud{display:grid;grid-template-columns:1fr auto 1fr;gap:7px;align-items:center;padding:9px 12px;background:#101d18;border-bottom:1px solid #35594a}
+.match-hud[hidden],.facility-panel[hidden],.facility-picker[hidden],.build-mode-note[hidden],.facility-place[hidden]{display:none!important}
+.hud-team{border:1px solid #437759;border-radius:8px;background:#1a3427;min-width:0;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;gap:5px;color:#acf7c7}
+.hud-team.ai{border-color:#537da4;background:#1a2e42;color:#b5d9ff}
+.hud-team strong{font:800 24px ui-monospace,monospace;letter-spacing:-.06em}
+.hud-team span{font-size:13px;font-weight:700}
+.hud-round{color:#dce9e0;text-align:center;font-size:12px;line-height:1.3}
+.hud-round strong{display:block;font-size:13px;color:#ffcf88}
+.facility-panel{background:#12231c;border:1px solid #466a52;border-radius:10px;padding:9px;margin:9px 0;display:grid;gap:7px}
+.facility-panel.ai{border-color:#3f6488;background:#142531}
+.facility-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}
+.facility-head strong{font-size:14px;color:#c7f4d6}.facility-panel.ai .facility-head strong{color:#b6d9ff}
+.facility-level{font-size:11px;line-height:1.2;padding:3px 5px;background:#243d2d;border-radius:5px;color:#d9ecda;white-space:nowrap}
+.facility-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.facility-card{padding:8px 3px!important;min-width:0;min-height:48px;font-size:12px;display:grid;gap:1px;justify-items:center;align-content:center}
+.facility-card span{font-size:20px;line-height:1.05}
+.facility-card.active{background:#2a4937;border-color:#9ef3b8;color:#dcffe7;box-shadow:inset 0 0 0 1px #80dea2}
+.facility-desc,.facility-live{font-size:12px;color:#cbddce;line-height:1.45;margin:0;overflow-wrap:anywhere}
+.facility-live{color:#e3f5d9;font-weight:650}
+.facility-place{display:grid;gap:5px}
+.facility-place button{padding:8px 5px;font-size:13px;min-height:38px;color:#d8f5dc;border-color:#5d9f75}
+.facility-place button.active{background:#b8f8ca;color:#183023}
+.facility-place select{font-size:13px;min-height:36px}
+.build-mode-note{background:#b2efb9;color:#112c19;font-weight:750;font-size:13px;line-height:1.3;padding:7px;text-align:center;position:absolute;bottom:5px;left:5px;right:5px;border-radius:6px;pointer-events:none}
+.world-stage.building canvas{cursor:crosshair;outline:2px solid #cdfcbf;outline-offset:-2px}
+.facility-cue{font-size:11px;color:#9ebaab;line-height:1.3}
+@media(max-width:740px){
+ .match-hud{gap:4px;padding:6px}.hud-team{padding:5px;gap:3px;flex-wrap:wrap;justify-content:center}.hud-team span{font-size:12px}.hud-team strong{font-size:21px}
+ .hud-round,.hud-round strong{font-size:11px}
+ .facility-panel{padding:6px;margin:6px 0;gap:5px}.facility-head strong{font-size:12px}.facility-level{font-size:10px}
+ .facility-picker{gap:3px}.facility-card{font-size:11px;padding:5px 1px!important;min-height:42px}.facility-card span{font-size:16px}
+ .facility-desc,.facility-live{font-size:12px}.facility-place button,.facility-place select{font-size:12px;min-height:36px}
+ .build-mode-note{font-size:11px;padding:5px}
+}
+
+/* A focused, approachable game surface. Advanced controls remain in the laboratory. */
+[hidden]{display:none!important}
+body.home-screen{background:radial-gradient(ellipse at 50% 25%,#173a2b 0%,#0a1511 42%,#080e0c 80%);min-height:100dvh}
+body.home-screen>header,body.home-screen>.layout{display:none!important}
+.home-screen-content{width:min(670px,100%);margin:0 auto;min-height:100dvh;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:36px 22px;text-align:center;gap:18px}
+body:not(.home-screen) .home-screen-content{display:none}
+.home-art{display:flex;align-items:center;justify-content:center;gap:14px;width:min(350px,90%);height:110px;margin-bottom:5px}
+.home-art>div{flex:1;height:100%;border:1px solid #7df2a6;border-radius:20px;transform:rotate(-6deg);background-color:#183b28;background-image:radial-gradient(circle,#a0ffb9 0 2px,transparent 3px),linear-gradient(90deg,#a0ffb918 1px,transparent 1px),linear-gradient(#a0ffb918 1px,transparent 1px);background-size:23px 23px,23px 23px,23px 23px;box-shadow:0 0 40px #6afca32c}
+.home-art>div:last-child{transform:rotate(6deg);border-color:#86c4fd;background-color:#183248;background-image:radial-gradient(circle,#a2d5ff 0 2px,transparent 3px),linear-gradient(90deg,#a2d5ff18 1px,transparent 1px),linear-gradient(#a2d5ff18 1px,transparent 1px);box-shadow:0 0 40px #6bb7fc29}
+.home-art i{font:800 20px ui-monospace,monospace;color:#d3e8dc;font-style:normal}
+.home-screen-content h1{font-size:clamp(40px,8vw,68px);line-height:1.12;letter-spacing:-.065em;margin:9px 0 0;color:#f1faf4;font-weight:850}
+.home-screen-content h1 em{color:#a4f7bd;font-style:normal}
+.home-screen-content p{word-break:keep-all;color:#c4dacf;font-size:clamp(16px,2.5vw,19px);line-height:1.6;margin:0;max-width:425px}
+.home-start{width:min(360px,100%);font-size:21px!important;min-height:62px!important;border-radius:14px;margin:11px 0 0;box-shadow:0 7px 30px #8dffad25}
+.home-advanced{width:min(360px,100%);color:#a4bcb0;font-size:14px;text-align:center;margin-top:7px}
+.home-advanced summary{cursor:pointer;padding:10px;list-style-position:inside}
+.home-advanced div{display:grid;gap:7px;margin-top:8px}
+.home-advanced button{min-height:43px;background:#15241e}
+#quickStrategy,#quickCrisis,#quickData{display:none}
+body.quick-mode #quickStrategy,body.quick-mode #quickCrisis:not([hidden]){display:grid}
+body.quick-mode #quickData{display:inline-block}
+body.quick-mode .layout{max-width:1100px;padding-top:12px}
+body.quick-mode .mission-top .mission-kicker,body.quick-mode .mission-budget,body.quick-mode .mission-top,body.quick-mode .mission-stops,body.quick-mode .topline,body.quick-mode .world-header-right,body.quick-mode #missionPending,body.quick-mode #missionAdvance,body.quick-mode #missionEdit,body.quick-mode #missionExit,body.quick-mode #setupStartbar,body.quick-mode .world-foot,body.quick-mode .activity-caption{display:none!important}
+body.quick-mode:not(.quick-expanded) .ai-thinking,body.quick-mode:not(.quick-expanded) .mission-objectives,body.quick-mode:not(.quick-expanded) .local-controls,body.quick-mode:not(.quick-expanded) #comparePanel,body.quick-mode:not(.quick-expanded) .bottom,body.quick-mode:not(.quick-expanded) .main>section.panel.pad:last-of-type{display:none!important}
+body.quick-mode .mission-last{display:none}body.quick-mode #matchHud{display:none!important}
+body.quick-mode .event-legend>span:not(.quick-event),body.quick-mode .event-legend label{display:none}
+body.quick-mode .world-container.compare{grid-template-rows:auto auto auto auto auto auto}
+body.quick-mode .world-container.compare .map-activity{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.quick-mode .world-container.compare .activity-cell{padding:9px 6px}
+body.quick-mode .activity-cell span{font-size:13px}
+body.quick-mode .live-caption{min-height:80px}
+body.quick-mode .caption-example{display:none}
+body.quick-mode .duel-board{gap:7px;grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr)}
+body.quick-mode .duel-side{padding:10px 12px}
+body.quick-mode .duel-stats{font-size:14px}
+body.quick-mode .mission-actions{justify-content:space-between}
+body.quick-mode .mission-actions button{flex:1;min-height:40px;font-size:14px}
+body.quick-mode .mission-active{gap:9px;padding:13px}
+.quick-strategy{gap:7px}
+.quick-strategy-head{display:flex;align-items:baseline;justify-content:space-between;gap:5px;flex-wrap:wrap}.quick-strategy-head h3{font-size:16px;margin:0}.quick-strategy-head small{color:var(--muted);font-size:12px}
+.strategy-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.strategy-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;border:1px solid #365548;background:#11241a;border-radius:11px;padding:10px;min-height:94px;min-width:0}
+.strategy-card span{font-size:23px;line-height:1.1}.strategy-card strong{font-size:17px;color:#ecf6ee}.strategy-card small{font-size:12px;color:#b8cfc0;font-weight:400;line-height:1.3}
+.strategy-card.active{border:2px solid #a4f7bd;background:#234a31;box-shadow:0 0 12px #8dffad16;padding:9px}.strategy-card.active strong{color:#a4f7bd}.strategy-card:disabled{opacity:1;cursor:default}
+.quick-crisis{border:1px solid #ae8053;border-radius:12px;background:#2a2419;padding:11px;gap:8px}
+.quick-crisis-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px;color:#ffd59e}
+.quick-crisis-top strong{font-size:17px}.quick-crisis-top span{font-size:13px;font-weight:700}
+.quick-crisis p{font-size:14px;color:#e6d3b4;margin:0;line-height:1.4}
+.quick-policies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.quick-policy{padding:9px;text-align:left;font-size:14px;line-height:1.3;min-height:47px;background:#332f23;border-color:#735b36}
+.quick-policy b{display:block;color:#ffdcaa;font-size:12px;font-weight:500}.quick-policy.default{border-color:#e2b56d;background:#46391f}
+.decisive-scene{margin-top:13px;padding-top:13px;border-top:1px solid #698b7660;display:grid;gap:7px}
+.decisive-scene>span{font-size:13px;color:#bde3bb;font-weight:750}.decisive-scene h5{font-size:21px;margin:0;letter-spacing:-.035em;line-height:1.35}
+.scene-compare{display:grid;grid-template-columns:1fr 1fr;gap:7px}.scene-compare>div{border:1px solid #8ca68f60;background:#0e1a184d;padding:10px;border-radius:8px;min-width:0}.scene-compare small{display:block;color:#c3d6ca;font-size:12px}.scene-compare strong{display:block;font-size:22px;color:#e3ffea}.decisive-scene>small{color:#b4c8bc;font-size:12px}
+@media(max-width:740px){.home-screen-content{justify-content:center;gap:15px}.home-art{height:90px;width:260px}.home-screen-content h1{font-size:47px}.home-start{font-size:19px!important}.strategy-card{min-height:86px;padding:8px}.strategy-card.active{padding:7px}.strategy-card strong{font-size:16px}.strategy-card small{font-size:11px}.quick-strategy-head small{font-size:11px}.quick-policies{gap:5px}.quick-policy{font-size:13px}.scene-compare strong{font-size:19px}body.quick-mode .mission-active{padding:10px}.quick-mode .live-caption{min-height:95px}.quick-mode .caption-main{font-size:14px}.quick-mode .duel-score strong{font-size:31px}.quick-mode .duel-stats{font-size:12px}.quick-mode .event-legend{justify-content:center}.quick-mode .mission-actions button{font-size:12px}}
+
+/* Final first-screen and mobile-result pass. */
+#advancedToggle{background:transparent;border:0;color:#b8cfc0;font-size:14px;text-decoration:underline;text-underline-offset:5px;min-height:44px;padding:10px 16px}
+#advancedToggle:hover{color:var(--mint);background:#17251e}
+.home-screen-content{gap:19px}.home-screen-content h1{margin:0}.home-screen-content p{max-width:none;font-size:16px;letter-spacing:-.02em}
+.home-advanced{margin-top:0}
+.final-score-hero{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:9px;align-items:center;margin:15px 0 8px}
+.final-score-hero>div{display:grid;justify-content:center;gap:3px;text-align:center;border-radius:12px;padding:12px;background:#0c1a1380;border:1px solid #6fc98b77;color:#b8ffca}
+.final-score-hero>div:last-child{background:#102131a0;border-color:#7cb6fc77;color:#b1daff}
+.final-score-hero small{font-size:15px;color:inherit;font-weight:700}
+.final-score-hero strong{font:850 clamp(34px,5vw,50px)/1.1 ui-monospace,monospace;letter-spacing:-.07em}
+.final-score-hero>div>span{font-size:14px;color:#d2e6da}
+.final-vs{font:800 16px ui-monospace,monospace;color:#b2c5ba;text-align:center}
+.scene-impact{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.scene-impact>div{display:grid;gap:4px;padding:11px 9px;border:1px solid #75978888;border-radius:10px;background:#0817106b;text-align:center}
+.scene-impact strong{font:800 clamp(26px,4vw,38px)/1.14 ui-monospace,monospace;color:#b8ffca;letter-spacing:-.05em}
+.scene-impact strong.negative{color:#ffb3a7}
+.scene-impact strong small{font-size:15px;color:inherit;margin-left:2px}
+.scene-impact span{font-size:13px;color:#c8d9cf}
+.scene-evidence{color:#c3d8ca;font-size:13px;margin-top:5px}
+.scene-evidence summary{cursor:pointer;padding:8px 0;font-weight:650}
+.scene-evidence>small{display:block;margin-top:7px;color:#b4c8bc}
+body.quick-finished #missionResult{order:-3;padding:21px;text-align:center}
+body.quick-finished #missionResultTitle{font-size:clamp(29px,5vw,42px);line-height:1.2;font-weight:850;margin:0}
+body.quick-finished .decisive-scene{text-align:left;gap:11px}
+body.quick-finished .decisive-scene>span{font-size:14px}
+body.quick-finished .decisive-scene h5{font-size:clamp(23px,4vw,32px);word-break:keep-all}
+body.quick-finished .duel-board,body.quick-finished #duelLead,body.quick-finished .mission-progress,body.quick-finished #missionRun{display:none!important}
+body.quick-finished .mission-actions{order:-2}
+body.quick-finished #quickStrategy{order:-1}
+@media(max-width:740px){
+ .home-screen-content{gap:16px;padding:24px 16px;min-height:100dvh}
+ .home-screen-content h1{font-size:clamp(38px,11vw,48px);line-height:1.14;letter-spacing:-.055em}
+ .home-screen-content p{font-size:15px;letter-spacing:-.035em;line-height:1.55;white-space:nowrap}
+ .home-start{width:min(340px,100%);min-height:58px!important}
+ .home-advanced{width:min(340px,100%)}
+ body.quick-mode .layout{padding:8px}
+ body.quick-mode header{height:56px;padding:0 10px;gap:7px}
+ body.quick-mode .brand{gap:7px}
+ body.quick-mode .mark{width:29px;height:29px;font-size:19px}
+ body.quick-mode .brand h1{font-size:14px}
+ body.quick-mode .brand small{display:none}
+ body.quick-mode .headright{gap:5px}
+ body.quick-mode .headright button{min-height:37px;font-size:13px;padding:6px 9px}
+ .strategy-card strong{font-size:16px}.strategy-card small{font-size:12px;word-break:keep-all}.strategy-card span{font-size:20px}
+ body.quick-mode .mission-active{gap:8px}
+ body.quick-mode .duel-side{padding:8px}.duel-score{margin:3px 0}
+ body.quick-mode .duel-score strong{font-size:33px}.duel-scoretrack{margin:3px 0 5px}
+ body.quick-mode .duel-stats{font-size:12px}
+ body.quick-mode .mission-actions button{min-height:44px;font-size:13px}
+ body.quick-mode .quick-policy{min-height:49px;font-size:14px}
+ body.quick-mode .quick-policy b{font-size:12px}
+ body.quick-finished #missionResult{padding:14px 11px}
+ body.quick-finished #missionResultTitle{font-size:32px}
+ body.quick-finished .decisive-scene h5{font-size:23px}
+ .final-score-hero{grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr);margin:12px 0 7px;gap:5px}
+ .final-score-hero>div{padding:9px 4px;gap:3px}
+ .final-score-hero strong{font-size:36px}.final-score-hero>div>span{font-size:13px}
+ .scene-impact strong{font-size:29px}.scene-impact>div{padding:9px 5px}
+ .scene-impact span{font-size:12px}
+ body.quick-finished .decisive-scene{gap:9px;margin-top:10px;padding-top:10px}
+ body.quick-finished .mission-result p{font-size:14px}
+}
+</style>
+</head>
+<body class="home-screen">
+<section id="homeScreen" class="home-screen-content">
+ <h1>AI보다 좋은<br><em>사회 만들기</em></h1>
+ <p>60일 동안 AI보다 좋은 사회를 키워 보세요.</p>
+ <button id="quickStart" class="mission-primary home-start">AI와 대결 시작</button>
+ <div class="home-advanced"><button id="advancedToggle" aria-expanded="false" aria-controls="advancedMenu">고급 실험실</button><div id="advancedMenu" hidden><button id="labSingle">자유 실험 · 규칙 편집기</button><button id="labCompare">대조 실험 · 시드 설정</button><button id="labDuel">고급 AI 대결</button></div></div>
+</section>
+<header><div class="brand"><div class="mark" aria-hidden="true">✳</div><div><h1>ALGO WORLD</h1><small>인공사회 실험실 · Artificial Life Lab</small></div></div><div class="headright"><button id="goHome">홈</button><span class="tag"><span class="dot"></span>AGENT-BASED MODEL</span><button id="helpBtn">사용법 / 모델</button></div></header>
+<div class="layout">
+<aside class="sidebar">
+<div class="intro"><div class="eyebrow">Design a society</div><h2>사회의 법칙을<br>직접 설계하세요.</h2><p>개체는 서로 다른 성향과 기억을 가집니다. 당신이 만든 법칙이 어떤 사회를 만들어낼까요?</p></div>
+<section class="panel pad" id="editor">
+<div class="section-header"><h3>시나리오 불러오기</h3><span class="subtle">규칙 세트</span></div>
+<div class="presets" id="presets"></div>
+</section>
+<section class="panel pad">
+<div class="section-header"><h3>행동 규칙 편집기</h3><span class="tag" id="ruleCount">0 RULES</span></div>
+<p class="rule-help"><b>우선순위:</b> 개체는 위에서부터 검사하고 조건에 맞는 첫 규칙만 실행해요. 위로·아래로는 순서 변경, 삭제는 해당 규칙 제거입니다.</p>
+<div class="rule-list" id="ruleList"></div>
+<div class="rule-form">
+<div><label class="field-label" for="cond">IF · 만약</label><select id="cond"></select></div>
+<div><label class="field-label" for="act">THEN · 행동</label><select id="act"></select><p id="actionExplain" class="social-rule-explain" hidden></p></div>
+<div class="form-row"><button id="addRule" class="primary">＋ 규칙 추가</button><button id="resetRules">규칙 초기화</button></div>
+<div id="ruleError" class="error" role="status"></div>
+</div>
+<button class="primary" id="sidebarStart">시뮬레이션 시작</button><div class="hint">현재 설정으로 같은 초기 배치에서 새 실험을 시작합니다.</div>
+</section>
+<section class="panel pad">
+<div class="section-header"><h3>환경 개입</h3><span class="subtle">A 세계 환경</span></div>
+<div class="toggle-row"><button id="drought">가뭄 발생</button><button id="fertile">풍요의 계절</button><button id="normal">평상시</button></div>
+<p id="weatherText" class="subtle" style="margin:8px 0 16px">평상시 · 식량 자연 재생</p>
+<div class="form-row"><div><label class="field-label" for="seed">실험 시드</label><input id="seed" type="number" min="1" max="999999999" value="2026"></div><div><label class="field-label" for="amount">초기 개체 수</label><select id="amount"><option value="60">60명</option><option value="100" selected>100명</option><option value="150">150명</option></select></div></div>
+<button class="full" id="applySeed" style="margin-top:8px">초기 조건 적용</button>
+</section>
+</aside>
+<main class="main">
+<section class="mission-shell" id="missionPanel">
+<div class="mission-landing" id="missionLanding">
+<div><div class="mission-kicker">ALGO WORLD · HUMAN VS AI</div><h2>AI보다 더 좋은<br>사회를 키울 수 있을까?</h2><div class="duel-hero"><span class="duel-human">나의 사회</span><b class="duel-versus">VS</b><span class="duel-ai">AI의 사회</span></div><p>같은 100명에서 출발해 60일간 경쟁합니다. 내 지도에 시설을 건설하고 행동 규칙을 정해, 위기 때 AI보다 유리한 선택을 해보세요.</p></div>
+<div class="mission-hero-choices"><label for="missionType">승리 기준 선택</label><select id="missionType"><option value="balance">균형 사회 — 생존과 공정성</option><option value="survive">생존 사회 — 인구 성장</option><option value="cooperate">협력 사회 — 공동체 형성</option></select><div id="missionPreview" class="mission-objective-preview"></div><button id="missionStart" class="mission-primary">AI와 대결 시작</button><span class="mission-mode-note">각자 무료 시설 1개 · 정책 9점 · 동일한 위기 3회. 60일 후 점수가 높은 쪽이 승리합니다.</span></div>
+</div>
+<div class="mission-active" id="missionActive" hidden>
+<div id="quickStrategy" class="quick-strategy"><div class="quick-strategy-head"><h3>내 사회의 전략</h3><small>다른 전략을 선택하면 새 게임 시작</small></div>
+<div class="strategy-cards">
+ <button data-strategy="cooperation" id="strategyShare" class="strategy-card"><span>🤝</span><strong>나눔형</strong><small>배고픈 이웃을 돕기 · 창고</small></button>
+ <button data-strategy="competition" id="strategyCompete" class="strategy-card"><span>⚡</span><strong>경쟁형</strong><small>자원을 적극 차지하기 · 농장</small></button>
+ <button data-strategy="survival" id="strategySave" class="strategy-card"><span>🌾</span><strong>저축형</strong><small>식량 비축·거래하기 · 회복소</small></button>
+</div></div>
+<div class="mission-top"><div><div class="mission-kicker">HUMAN VS AI · 사회 육성 대결</div><h3 id="missionTitle">균형 사회</h3></div><div class="mission-budget" id="missionDayBudget">각자 정책 9점</div></div>
+<div class="duel-board"><div class="duel-side"><div class="duel-head"><span>나 · A</span><span class="duel-credit">정책 <b id="missionBudget">9</b>/9점</span></div><div class="duel-score"><strong id="humanScore">0.0</strong><small>/100</small></div><div class="duel-scoretrack"><div class="duel-scorefill" id="humanFill"></div></div><div class="duel-stats" id="humanStats"></div></div><div class="duel-center">VS</div><div class="duel-side ai"><div class="duel-head"><span>AI · B</span><span class="duel-credit">정책 <b id="aiBudget">9</b>/9점</span></div><div class="duel-score"><strong id="aiScore">0.0</strong><small>/100</small></div><div class="duel-scoretrack"><div class="duel-scorefill" id="aiFill"></div></div><div class="duel-stats" id="aiStats"></div></div></div>
+<p id="duelLead" class="duel-lead">동점 · 같은 출발 조건</p>
+<div class="ai-thinking"><strong>AI의 전략 판단</strong><p id="aiThought"></p><details><summary>AI가 비교한 후보 전략 보기</summary><div id="aiCandidates"></div></details></div>
+<div class="mission-progress"><div class="mission-progress-top"><strong id="missionDay">DAY 0 / 60</strong><span id="missionNext">12일차 · 첫 위기</span></div><div class="mission-track"><div class="mission-fill" id="missionFill"></div></div></div>
+<div class="mission-stops" id="missionStops"></div>
+<div class="mission-objectives" id="missionGoals"></div>
+<div id="quickCrisis" class="quick-crisis" hidden><div class="quick-crisis-top"><strong id="quickCrisisTitle"></strong><span id="quickCountdown"></span></div><p id="quickCrisisDesc"></p><div id="quickPolicyCards" class="quick-policies"></div></div>
+<div class="mission-pending" id="missionPending" hidden><div><strong id="missionPendingTitle"></strong><span>정책을 선택해야 다음 날로 진행할 수 있습니다.</span></div><button id="missionOpenCrisis">정책 결정</button></div>
+<p id="missionLast" class="mission-last">내 지도에서 시설 종류·위치와 행동 규칙을 정하고 시뮬레이션 시작을 누르세요. 첫날부터는 위기 때에만 정책을 변경할 수 있습니다.</p>
+<div class="mission-result" id="missionResult" hidden><h4 id="missionResultTitle"></h4><div class="final-score-hero" id="finalScoreHero" hidden><div><small>내 사회</small><strong id="finalScoreA"></strong><span id="finalPopA"></span></div><span class="final-vs">VS</span><div><small>AI 사회</small><strong id="finalScoreB"></strong><span id="finalPopB"></span></div></div><p id="missionResultText"></p><p id="resultWhy" style="font-size:19px;font-weight:750;line-height:1.45;word-break:keep-all"></p><div id="decisiveScene" class="decisive-scene" hidden><span id="sceneKind">아쉬운 선택</span><h5 id="sceneTitle"></h5><div id="sceneImpact" class="scene-impact"></div><p id="sceneText"></p><details class="scene-evidence"><summary>비교 근거 보기</summary><div class="scene-compare" id="sceneCompare"></div><small id="sceneNote"></small></details></div></div>
+<div class="mission-actions"><button id="missionEdit">시설·규칙 설정</button><button id="missionAdvance" class="mission-primary">첫 위기까지 진행</button><button id="missionRun">실시간 실행</button><button id="missionReplay">다시 대결</button><button id="missionExit">자유 실험</button><button id="quickData" aria-expanded="false">상세 데이터</button></div>
+</div></section>
+
+<div class="topline"><div><h2>사회 시뮬레이션</h2><p>가상 개체의 행동이 사회 전체의 패턴으로 이어지는 과정을 관찰하세요.</p></div><div class="toolbar"><button id="play" class="primary">▶ 실행</button><button id="step">＋ 1일</button><button id="reset">처음부터</button><button id="editJump">규칙 편집</button><select id="speed" aria-label="실행 속도"><option value="1150">0.5× 느리게</option><option value="650" selected>1× 관찰</option><option value="220">3× 속도</option><option value="90">7× 속도</option></select></div></div>
+<div class="compare-setup" id="compareSetup" hidden>
+<div class="setup-copy"><strong>공통 초기 조건</strong><span>A/B의 시드·개체 수는 동일합니다. 아래 조건은 각각 적용되며 ‘처음부터’로도 유지됩니다.</span></div>
+<div class="setup-field"><label class="field-label" for="compareSeed">랜덤 시드</label><input id="compareSeed" type="number" min="1" max="999999999" value="2026"></div>
+<div class="setup-field"><label class="field-label" for="compareAmount">초기 개체 수</label><select id="compareAmount"><option value="60">60명</option><option value="100" selected>100명</option><option value="150">150명</option></select></div>
+<button id="compareApplySeed">설정 후 처음부터</button>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label"><span class="swatch" style="background:#99f5bc"></span> 생존 개체</div><strong id="population">100</strong><small id="popDelta">초기 개체 수 100</small></div>
+<div class="metric"><div class="label"><span class="swatch" style="background:#ffd28c"></span> 평균 에너지</div><strong id="energy">—</strong><small>개체별 에너지 0–100</small></div>
+<div class="metric"><div class="label"><span class="swatch" style="background:#80bafc"></span> 자원 공유</div><strong id="shares">0</strong><small>성공한 공유 누적 횟수</small></div>
+<div class="metric"><div class="label"><span class="swatch" style="background:#c4a1f4"></span> 자원 불평등</div><strong id="gini">—</strong><small>지니계수 · 0–1</small></div>
+</div>
+<section class="panel" id="mapPanel">
+<div class="world-head"><div class="title"><span class="dot" id="statusDot"></span><strong id="day">DAY 000</strong><span id="runStatus">정지됨</span><span id="mapWeather">평상시</span></div><div class="world-header-right"><div class="tabgroup"><button id="singleMode" class="active">단일 세계</button><button id="compareMode">대조 실험</button></div><button id="jump" class="tiny">+30일</button></div></div>
+<div class="match-hud" id="matchHud" hidden><div class="hud-team"><span>나 · A</span><strong id="mapScoreA">0.0</strong></div><div class="hud-round"><strong id="mapRound">개척 준비</strong><span id="mapLead">동점</span></div><div class="hud-team ai"><span>AI · B</span><strong id="mapScoreB">0.0</strong></div></div>
+<div class="world-container" id="worldContainer">
+<div class="world-view world-a"><div class="world-stage" id="stageA"><canvas id="world" width="780" height="500" aria-label="A 사회 지도. 개체를 선택해 관찰할 수 있습니다." tabindex="0"></canvas><div class="world-label"><b>A</b> · <span id="worldNameA"></span></div><div class="build-mode-note" id="buildModeNote" hidden>농장 위치를 지도에서 터치하세요</div></div>
+<div class="local-controls" id="localControlsA" hidden>
+<div class="local-controls-title"><h4 id="localTitleA">A 조건 설정</h4></div>
+<div class="facility-panel" id="facilityPanelA" hidden><div class="facility-head"><strong id="facilityTitleA">내 시설 건설</strong><span class="facility-level" id="facilityLevelA">LV.1 · 무료 1개</span></div>
+<div class="facility-picker" id="buildPicker"><button class="facility-card" id="buildFarm"><span aria-hidden="true">🌾</span>농장</button><button class="facility-card" id="buildClinic"><span aria-hidden="true">✚</span>회복소</button><button class="facility-card" id="buildDepot"><span aria-hidden="true">▦</span>창고</button></div><p class="facility-desc" id="facilityDescA"></p><p class="facility-live" id="facilityStatsA"></p>
+<div class="facility-place" id="facilityPlace"><button id="placeFacility">지도에서 위치 선택</button><select id="facilitySite" aria-label="시설 위치 추천 지점"></select><span class="facility-cue">시작 전에는 자유롭게 변경할 수 있어요.</span></div></div>
+<div class="local-basic"><div><label class="field-label" for="worldPresetA">행동 규칙</label><select id="worldPresetA" aria-label="A 행동 규칙"></select></div><div><label class="field-label" for="worldWeatherA">환경</label><select id="worldWeatherA" aria-label="A 환경"><option value="normal">평상시</option><option value="drought">가뭄</option><option value="fertile">풍요의 계절</option></select></div></div>
+<details id="worldDetailsA"><summary id="worldRuleSummaryA">규칙 직접 편집</summary><div class="local-inner">
+<p class="rule-help"><b>위 규칙이 먼저!</b> 조건이 맞는 첫 규칙만 실행해요. 위로·아래로: 순서 변경 / 삭제: 규칙 제거.</p>
+<div id="worldRuleListA" class="rule-list"></div>
+<div class="rule-form"><div><label class="field-label" for="worldCondA">IF · 만약</label><select id="worldCondA"></select></div><div><label class="field-label" for="worldActA">THEN · 행동</label><select id="worldActA"></select><p id="worldActionExplainA" class="social-rule-explain" hidden></p></div><div class="form-row"><button id="worldAddA" class="primary">＋ 규칙 추가</button><button id="worldResetA">기본 규칙 복원</button></div><div id="worldErrorA" class="error" role="status"></div></div>
+</div></details></div>
+<div class="live-caption" id="captionA"><div class="caption-head"><strong>실시간 자막 · A</strong><span id="captionDayA">DAY 000</span></div><div id="captionMainA" class="caption-main">실험을 준비하고 있어요.</div><div id="captionExampleA" class="caption-example">개체가 배치되어 행동을 시작할 준비를 합니다.</div></div>
+<div class="activity-caption"><strong>오늘의 행동</strong><span id="statusA">초기 배치</span></div><div id="activityA" class="map-activity" aria-label="A 세계 오늘의 행동 횟수"></div></div>
+<div class="world-view world-b" id="baselineView" hidden><div class="world-stage"><canvas id="baseline" width="780" height="500" aria-label="B 사회 지도. 개체를 선택해 관찰할 수 있습니다." tabindex="0"></canvas><div class="world-label base"><b>B</b> · <span id="worldNameB"></span></div></div>
+<div class="local-controls base" id="localControlsB">
+<div class="local-controls-title"><h4 id="localTitleB">B 조건 설정</h4></div><div class="facility-panel ai" id="facilityPanelB" hidden><div class="facility-head"><strong id="facilityTitleB">AI 시설</strong><span class="facility-level" id="facilityLevelB">LV.1</span></div><p class="facility-desc" id="facilityDescB"></p><p class="facility-live" id="facilityStatsB"></p></div><p id="aiLocalNote" class="ai-local-note" hidden>AI가 현재 조건을 분석해 자동으로 결정합니다.</p>
+<div class="local-basic"><div><label class="field-label" for="worldPresetB">행동 규칙</label><select id="worldPresetB" aria-label="B 행동 규칙"></select></div><div><label class="field-label" for="worldWeatherB">환경</label><select id="worldWeatherB" aria-label="B 환경"><option value="normal">평상시</option><option value="drought">가뭄</option><option value="fertile">풍요의 계절</option></select></div></div>
+<details id="worldDetailsB"><summary id="worldRuleSummaryB">규칙 직접 편집</summary><div class="local-inner">
+<p class="rule-help"><b>위 규칙이 먼저!</b> 조건이 맞는 첫 규칙만 실행해요. 위로·아래로: 순서 변경 / 삭제: 규칙 제거.</p>
+<div id="worldRuleListB" class="rule-list"></div>
+<div class="rule-form"><div><label class="field-label" for="worldCondB">IF · 만약</label><select id="worldCondB"></select></div><div><label class="field-label" for="worldActB">THEN · 행동</label><select id="worldActB"></select><p id="worldActionExplainB" class="social-rule-explain" hidden></p></div><div class="form-row"><button id="worldAddB" class="primary">＋ 규칙 추가</button><button id="worldResetB">기본 규칙 복원</button></div><div id="worldErrorB" class="error" role="status"></div></div>
+</div></details></div>
+<div class="live-caption base" id="captionB"><div class="caption-head"><strong>실시간 자막 · B</strong><span id="captionDayB">DAY 000</span></div><div id="captionMainB" class="caption-main">실험을 준비하고 있어요.</div><div id="captionExampleB" class="caption-example">개체가 배치되어 행동을 시작할 준비를 합니다.</div></div>
+<div class="activity-caption"><strong>오늘의 행동</strong><span id="statusB">초기 배치</span></div><div id="activityB" class="map-activity" aria-label="B 세계 오늘의 행동 횟수"></div></div>
+<div class="setup-startbar" id="setupStartbar" hidden><p id="setupStartHint"><strong>규칙 설정을 마쳤나요?</strong>현재 조건으로 A와 B를 함께 실행합니다.</p><button class="primary" id="setupStart">시뮬레이션 시작</button></div>
+</div>
+<div class="world-foot"><div class="legend"><span><i class="swatch" style="background:#99f5bc"></i>초록 집단</span><span><i class="swatch" style="background:#80bafc"></i>파랑 집단</span><span><i class="swatch" style="background:#ffd28c"></i>황금 집단</span><span><i class="swatch sq" style="background:#366748"></i>식량 밀도</span><span><i class="swatch" style="background:#fa9b95"></i>에너지 위험</span></div><span>개체를 누르면 관찰할 수 있어요.</span></div>
+<div class="event-legend"><span class="quick-event"><i class="event-line" style="background:#a3f8ca"></i>식량 공유</span><span class="quick-event"><i class="event-line" style="background:#ff958b"></i>식량 탈취</span><span><i class="event-ring" style="border-color:#f8cf7b"></i>채집/섭취</span><span><i class="event-ring" style="border-color:#d1b3ff"></i>출생</span><span><i class="event-ring" style="border-color:#fa9b95"></i>사망</span><span><i class="event-line" style="background:#d6b4ff"></i>가위바위보</span><span class="quick-event"><i class="event-line" style="background:#7ed8ff"></i>거래</span><label class="motion-toggle"><input type="checkbox" id="trailToggle" checked> 궤적 표시</label></div>
+</section>
+<section class="panel pad" id="comparePanel" hidden>
+<div class="section-header"><h3>A/B 대조 실험</h3><button id="export" class="tiny">결과 보고서 저장</button></div><div class="subtle" id="comparisonExplain">두 세계의 초기 시드·개체·지형은 동일합니다. 각 세계의 행동 규칙과 환경은 독립적으로 설정할 수 있습니다.</div>
+<div class="experiment" id="compareStats"></div><div class="reporttext" id="report"></div>
+</section>
+<div class="bottom">
+<section class="panel pad chart-panel"><div class="section-header"><h3>변화 추적</h3><select id="chartMetric" aria-label="그래프 지표" style="width:auto;font-size:12px"><option value="pop">생존 개체</option><option value="energy">평균 에너지</option><option value="gini">지니계수</option><option value="shares">공유 횟수</option><option value="interactions">새 상호작용 횟수</option><option value="rps">가위바위보 횟수</option></select></div><div class="mini-legend"><span style="color:var(--mint)"><span id="chartA">● A 설계 세계</span></span><span id="chartB" style="color:var(--blue)" hidden>● B 대조군</span></div><div class="chartwrap"><canvas id="chart" aria-label="시간에 따른 지표 변화 그래프"></canvas></div></section>
+<section class="panel pad inspect"><div class="section-header"><h3>개체 관찰 기록</h3><button id="randomAgent" class="tiny">개체 선택</button></div><div id="detail" class="detail"><p>지도에서 개체를 선택해 보세요. 개체의 성향, 에너지, 주변 관계, 마지막 행동과 그 이유를 확인할 수 있습니다.</p></div></section>
+</div>
+<section class="panel pad"><div class="section-header"><h3>실험 사건 기록</h3><span class="subtle">최근 8건</span></div><div id="log" class="log"></div></section>
+<p class="footer">본 작품은 가상의 에이전트 기반 계산 모델입니다. 실제 인간 사회에 대한 예측, 실측 자료 또는 가치 판단을 제공하지 않습니다.</p>
+</main>
+</div>
+<dialog id="help"><h2>ALGO WORLD 실험 안내</h2><ol><li><b>AI 대결:</b> 나(A)와 AI(B)는 같은 100명, 지형, 시드와 각 9점으로 시작합니다. 기본 대결에서는 나눔형·경쟁형·저축형마다 시설과 규칙을 자동으로 준비합니다. 고급 대결에서는 첫날 전 A의 규칙과 시설을 직접 선택합니다. 기본 대결의 AI도 플레이어와 동일한 세 전략·시설 구성을 선택합니다. 고급 대결에서는 AI가 시설과 위치를 별도로 탐색합니다. 시설은 반경 5칸(정사각 범위) 안에서 매일 실제 효과를 내고, 28일차 정책으로 LV.2(반경 8칸, 강화된 효과량)로 업그레이드할 수 있습니다. 초기 시설은 무료이며 9점 정책 예산은 그대로입니다. 이후 12·28·44일차에 같은 위기와 정책 선택지가 주어집니다. AI는 처음에는 기본 대결의 3개 전략(고급 대결은 8개 규칙 세트)을 12일간 복제 시뮬레이션하고, 기본 대결은 다음 위기(또는 결승)까지 정책별 예상 점수를 비교합니다. 고급 대결은 남은 예산으로 가능한 정책 경로를 60일까지 계산합니다. AI는 이 사이트의 시뮬레이션 탐색 알고리즘이며 외부 생성형 AI가 아닙니다. 60일 실제 점수가 높은 쪽이 승리합니다. 점수는 게임 설계값입니다.</li><li><b>규칙 설계:</b> 시나리오를 고르거나 IF 조건과 THEN 행동을 조합합니다. 위쪽 규칙이 우선합니다. 조건에 맞는 규칙이 없다면 무작위 탐색을 합니다.</li><li><b>상호작용:</b> 가위바위보·죄수의 딜레마·체력 대결·다수결·거래 등 8가지 행동에 참여할 수 있습니다. 한 개체는 이 새 상호작용 중 하루 최대 한 번만 참여합니다. 가위바위보의 손은 시드·두 개체의 ID·날짜로 결정됩니다. 보상은 게임 속 가상 식량 및 에너지입니다.</li><li><b>시뮬레이션:</b> 홈의 AI와 대결 시작 버튼으로 60일 대결을 자동 진행할 수 있습니다. 위기 때 직접 선택하지 않으면 기본 정책을 적용합니다. 고급 실험실에서는 직접 설정하고 실행합니다. 일시정지하거나 1일씩 진행하세요. 이동 궤적, 상호작용 신호, 출생·사망 효과는 실제로 실행된 행동만 표시합니다. 개체는 에너지를 소비하고 식량을 채집하며, 주변 개체와 상호작용합니다. 에너지가 소진되면 사망하고, 나이 7일 이상, 에너지 50 이상, 식량 15 이상이면 매일 1.2% 확률로 번식합니다. 세계의 최대 개체 수는 240명입니다.</li><li><b>관찰:</b> 지도에서 개체를 눌러 마지막 행동과 규칙, 에너지, 신뢰를 확인하세요. 주변은 2칸 이내이고, 이동은 1칸 단위입니다.</li><li><b>대조 실험:</b> 처음부터 시작하면 두 세계는 동일한 시드·개체·식량 지형으로 생성됩니다. 각 지도 아래에서 행동 규칙과 환경을 독립적으로 선택합니다. “처음부터”를 누르면 두 설정을 유지한 채 초기 배치로 돌아갑니다. 이후 무작위 사건은 개체 ID와 날짜에 따라 결정됩니다.</li><li><b>환경 개입:</b> 가뭄은 자원 재생을 감소시키고, 풍요는 이를 증가시킵니다. 각 세계에 독립적으로 적용되며, 실시간 자막은 실제 행동 집계와 상호작용 기록을 바탕으로 표시됩니다.</li></ol><p><b>모델의 한계:</b> 지도는 52×32 격자이며 집단 색은 외형 구분일 뿐 능력 차이를 부여하지 않습니다. 행동과 에너지, 자원 공급은 가정한 규칙입니다. 불평등은 개체의 보유 식량 지니계수이며 개체가 없거나 전체 식량이 0일 때에는 0으로 표시합니다. 모든 규칙 변화·개입은 보고서에 기록됩니다.</p><div class="dialog-foot"><button class="primary" id="closeHelp">실험 시작</button></div></dialog>
+<dialog id="crisisDialog" class="crisis-dialog"><div class="crisis-head"><div class="mission-kicker" id="crisisDay">DAY 12 · 긴급 상황</div><h2 id="crisisTitle">가뭄 발생</h2><p id="crisisDescription"></p></div><div class="crisis-content"><div class="crisis-credit"><span>남은 정책 포인트</span><strong id="crisisCredit">9</strong></div><div id="crisisOptions" style="display:grid;gap:8px"></div><button id="crisisLater" class="crisis-later">나중에 선택</button></div></dialog>
+<div class="notice" id="notice" role="status"></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), W=52,H=32,N=W*H,MAX=240;
+const colors=["#99f5bc","#80bafc","#ffd28c"];
+const CONDITIONS={hungry:"에너지가 35 미만이다",lowEnergy:"에너지가 60 미만이다",rich:"보유 식량이 12 이상이다",neighborHungry:"근처에 배고픈 개체가 있다",neighbor:"근처에 다른 개체가 있다",trusted:"근처에 신뢰하는 개체가 있다",betrayed:"근처에 배신한 개체가 있다",food:"현재 위치에 식량이 있다",crowded:"주변이 혼잡하다 (4명 이상)",poor:"보유 식량이 3 미만이다",coop:"협력 성향이 높다 (60 이상)",highEnergy:"에너지가 70 이상이다",neighborRich:"근처에 식량 12개 이상 가진 개체가 있다",fewFood:"현재 지역 식량이 2개 미만이다",sameGroup:"근처에 같은 집단의 개체가 있다",otherGroup:"근처에 다른 집단의 개체가 있다",groupMeeting:"주변에 이웃이 2명 이상 있다",cooperativeNeighbors:"이웃의 과반이 협력 성향 60 이상이다",rpsLost:"마지막 가위바위보에서 졌다",always:"항상"};
+const ACTIONS={eat:"보유 식량을 먹는다",gather:"현재 위치의 식량을 채집한다",seek:"식량이 많은 곳으로 이동한다",share:"가장 배고픈 이웃에게 식량을 준다",steal:"이웃의 식량을 빼앗는다",join:"신뢰하는 개체 또는 이웃에게 접근한다",avoid:"배신한 개체 또는 이웃을 피한다",rest:"휴식하여 에너지를 절약한다",explore:"무작위 방향으로 탐색한다",rps:"가위바위보로 승자가 식량을 얻는다",dilemma:"죄수의 딜레마 (협력 또는 배신)",trade:"이웃과 식량·에너지를 교환한다",split:"이웃과 식량을 균등 분배한다",joint:"이웃과 협동 채집한다",vote:"다수결로 식량 재분배를 결정한다",repay:"신뢰하는 이웃에게 보답한다",strength:"체력 대결로 승자가 식량을 얻는다"};
+const SOCIAL={
+ rps:{name:"가위바위보",color:"#d6b4ff",desc:"두 개체가 각각 가위·바위·보를 선택합니다. 승자는 상대의 식량을 최대 3개 얻고, 무승부는 이동이 없습니다."},
+ dilemma:{name:"죄수의 딜레마",color:"#ffd08d",desc:"두 개체가 협력 또는 배신을 선택합니다. 둘 다 협력: 에너지 +3씩, 한쪽만 배신: 배신자 +5·협력자 0, 둘 다 배신: +1씩입니다."},
+ trade:{name:"교환",color:"#7ed8ff",desc:"식량이 많은 개체가 적은 개체에게 식량 2개를 주고, 상대의 에너지 4를 받습니다. 식량과 에너지의 총량은 보존됩니다."},
+ split:{name:"균등분배",color:"#81e8ea",desc:"두 개체가 보유한 식량을 합쳐 최대한 똑같이 나눕니다. 전체 식량 수는 변하지 않습니다."},
+ joint:{name:"협동채집",color:"#a4e878",desc:"두 개체가 있는 지역의 실제 식량을 함께 채집하고 최대 2개씩 나눕니다. 땅의 자원이 그만큼 줄어듭니다."},
+ vote:{name:"다수결",color:"#f5a8e6",desc:"자신과 이웃 최대 4명이 투표합니다. 협력 성향 50 이상이면 찬성하며, 과반 찬성 시 참여자의 식량을 균등 재분배합니다."},
+ repay:{name:"보답",color:"#86ffc1",desc:"기억 속 신뢰도가 2 이상인 이웃에게 식량을 최대 2개 주고 신뢰 관계를 강화합니다."},
+ strength:{name:"체력대결",color:"#ffab85",desc:"현재 에너지가 더 높은 개체가 상대의 식량을 최대 2개 얻습니다. 에너지가 같으면 무승부입니다."}
+};
+const SOCIAL_KEYS=Object.keys(SOCIAL);
+const emptySocial=()=>Object.fromEntries(SOCIAL_KEYS.map(k=>[k,0]));
+const R=(c,a)=>({c,a});
+const PRESETS={
+ survival:{name:"생존 우선",desc:"채집 · 자기 보존",rules:[R("hungry","eat"),R("food","gather"),R("always","seek")]},
+ cooperation:{name:"협력 사회",desc:"공유 · 신뢰 형성",rules:[R("hungry","eat"),R("neighborHungry","share"),R("food","gather"),R("trusted","join"),R("always","seek")]},
+ competition:{name:"경쟁 사회",desc:"탈취 · 자원 축적",rules:[R("hungry","eat"),R("neighbor","steal"),R("food","gather"),R("always","seek")]},
+ memory:{name:"신뢰 사회",desc:"기억 · 관계 기반",rules:[R("hungry","eat"),R("betrayed","avoid"),R("neighborHungry","share"),R("trusted","join"),R("food","gather"),R("always","seek")]},
+ game:{name:"가위바위보 사회",desc:"확률 · 승자 분배",rules:[R("hungry","eat"),R("neighbor","rps"),R("food","gather"),R("always","seek")]},
+ market:{name:"거래 사회",desc:"교환 · 협동 채집",rules:[R("hungry","eat"),R("neighborRich","trade"),R("neighbor","joint"),R("food","gather"),R("always","seek")]},
+ democracy:{name:"다수결 사회",desc:"투표 · 균등 분배",rules:[R("hungry","eat"),R("groupMeeting","vote"),R("neighbor","split"),R("food","gather"),R("always","seek")]},
+ gameTheory:{name:"딜레마 사회",desc:"협력 · 배신 선택",rules:[R("hungry","eat"),R("neighbor","dilemma"),R("food","gather"),R("always","seek")]}
+};
+let animStart=0,animDuration=650,lastAnimFrame=0,animHandle=null,trailOn=true,autoTimer=null;const terrainCache=new WeakMap();
+let rules=structuredClone(PRESETS.cooperation.rules), preset="cooperation", rulesB=structuredClone(PRESETS.survival.rules), presetB="survival", weatherB="normal", running=false,timer=null,compare=false,selected=null, weather="normal",seed=2026,initial=100,A,B,day=0,history=[],changes=[],logs=[],noticeTimer;
+const clamp=(n,min,max)=>Math.min(max,Math.max(min,n)), idx=(x,y)=>y*W+x, dist=(a,b)=>Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y)), copy=x=>JSON.parse(JSON.stringify(x));
+function hash(...xs){let h=2166136261;for(let x of xs){h^=x|0;h=Math.imul(h,16777619);h^=h>>>13;h=Math.imul(h,0x85ebca6b)}return (h>>>0)/4294967296}
+function rand(id,d,salt){return hash(seed,id,d,salt)}
+const FACILITIES={
+ farm:{name:"농장",symbol:"🌾",color:"#e6d57c",radius:5,description:"주변 5칸의 식량을 매일 최대 1.05씩 재생합니다(각 칸의 수용량 이내)."},
+ clinic:{name:"회복소",symbol:"✚",color:"#80e3fa",radius:5,description:"주변 5칸의 개체에게 매일 에너지 최대 4를 회복시킵니다."},
+ depot:{name:"공동 창고",symbol:"▦",color:"#d4b5ff",radius:5,description:"주변 5칸에서 식량이 12개 이상인 개체의 최대 2개를 6개 미만인 이웃에게 나눕니다."}
+};
+let buildingMode=false;
+function facilityRadius(f){return FACILITIES[f.kind].radius+(f.level===2?3:0)}
+function newFacility(kind,x,y){return {kind,x:clamp(Math.round(x),0,W-1),y:clamp(Math.round(y),0,H-1),level:1,daily:0,total:0,served:0}}
+function facilityLabel(f){return f?FACILITIES[f.kind].name+" LV."+f.level+" (좌표 "+(f.x+1)+", "+(f.y+1)+")":"시설 없음"}
+function facilitySites(w){
+ const points=[{x:10,y:7,name:"북서 식량 지대"},{x:38,y:8,name:"북동 식량 지대"},{x:25,y:24,name:"남쪽 식량 지대"},{x:46,y:25,name:"남동 식량 지대"},{x:5,y:23,name:"남서 식량 지대"}];
+ let best={x:W>>1,y:H>>1,n:-1,name:"개체 밀집 지역"};
+ for(let y=5;y<H-5;y+=2)for(let x=5;x<W-5;x+=2){let n=w.agents.filter(a=>Math.max(Math.abs(a.x-x),Math.abs(a.y-y))<=5).length;if(n>best.n)best={x,y,n,name:"개체 밀집 지역"}}
+ if(!points.some(p=>p.x===best.x&&p.y===best.y))points.push(best);return points
+}
+function applyFacility(w){
+ let f=w.facility;if(!f)return;
+ f.daily=0;f.served=0;const radius=facilityRadius(f),power=f.level===2?1.5:1;
+ const near=w.agents.filter(a=>a.energy>0&&dist(a,f)<=radius);
+ if(f.kind==="farm"){
+  for(let y=Math.max(0,f.y-radius);y<=Math.min(H-1,f.y+radius);y++)for(let x=Math.max(0,f.x-radius);x<=Math.min(W-1,f.x+radius);x++){
+   let z=idx(x,y),before=w.food[z];w.food[z]=Math.min(w.cap[z],before+1.05*power);f.daily+=w.food[z]-before
+  }f.served=near.length;
+ }else if(f.kind==="clinic"){
+  for(const a of near){let before=a.energy;a.energy=Math.min(100,a.energy+4*power);let amount=a.energy-before;if(amount>0){f.served++;f.daily+=amount}}
+ }else if(f.kind==="depot"){
+  const donors=near.filter(a=>a.stock>=12).sort((a,b)=>b.stock-a.stock||a.id-b.id),receivers=near.filter(a=>a.stock<6).sort((a,b)=>a.stock-b.stock||a.id-b.id);
+  const helped=new Set();
+  for(const donor of donors){let remaining=Math.min(f.level===2?3:2,donor.stock-10);for(const receiver of receivers){if(!remaining)break;let n=Math.min(remaining,Math.max(0,6-receiver.stock));if(n){donor.stock-=n;receiver.stock+=n;remaining-=n;f.daily+=n;helped.add(receiver.id)}}}
+  f.served=helped.size;
+ }
+ f.total+=f.daily;
+}
+function createWorld(){
+  const cap=new Float32Array(N), food=new Float32Array(N), centers=[[10,7],[38,8],[25,24],[46,25],[5,23]];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let z=idx(x,y),v=centers.reduce((s,[cx,cy])=>s+Math.exp(-((x-cx)**2+(y-cy)**2)/55),0);cap[z]=Math.min(19,1+15*v+hash(seed,z,391)*2);food[z]=cap[z]*(.6+.4*hash(seed,z,932));}
+  let agents=[];
+  for(let i=0;i<initial;i++){let id=i+1;agents.push({id,x:Math.floor(rand(id,0,1)*W),y:Math.floor(rand(id,0,2)*H),group:i%3,energy:55+Math.round(rand(id,0,3)*30),stock:4+Math.floor(rand(id,0,4)*12),coop:Math.floor(rand(id,0,5)*101),age:0,trust:{},last:"초기 배치",reason:"시뮬레이션 시작",parent:null})}
+  return {cap,food,agents,shares:0,steals:0,births:0,deaths:0,nextId:initial+1,links:[],metrics:[],daily:{move:0,gather:0,eat:0,share:0,steal:0,birth:0,death:0},events:[],social:emptySocial(),socialEvents:[],socialUsed:new Set(),rpsDraws:0,rpsDecisive:0,visualVersion:0,facility:null}
+}
+function gini(agents){let v=agents.map(a=>a.stock).sort((a,b)=>a-b),sum=v.reduce((s,a)=>s+a,0),n=v.length;if(!n||!sum)return 0;return clamp(v.reduce((s,a,i)=>s+(2*(i+1)-n-1)*a,0)/(n*sum),0,1)}
+function metrics(w){let n=w.agents.length;return {stock:w.agents.reduce((s,a)=>s+a.stock,0),pop:n,energy:n?w.agents.reduce((s,a)=>s+a.energy,0)/n:0,gini:gini(w.agents),shares:w.shares,steals:w.steals,births:w.births,deaths:w.deaths,interactions:SOCIAL_KEYS.reduce((t,k)=>t+(w.social[k]||0),0),rps:w.social.rps,rpsDraws:w.rpsDraws,rpsDecisive:w.rpsDecisive}}
+function pushHistory(){A.metrics.push({day,...metrics(A)});B.metrics.push({day,...metrics(B)});if(A.metrics.length>1500){A.metrics.shift();B.metrics.shift()}}
+function log(msg){logs.unshift({day,msg});logs=logs.slice(0,12)}
+const WEATHERS={normal:"평상시",drought:"가뭄",fertile:"풍요의 계절"};
+function worldRules(k){return k==="A"?rules:rulesB}
+function worldPreset(k){return k==="A"?preset:presetB}
+function worldWeather(k){return k==="A"?weather:weatherB}
+function worldName(k){let p=worldPreset(k);return (mission?(k==="A"?"나 · ":"AI · "):"")+(p?(mission?.quick&&QUICK_STRATEGIES[p]?QUICK_STRATEGIES[p].name:PRESETS[p].name):"사용자 정의")}
+function change(msg,k="A"){changes.push({day,world:k,msg,ruleSnapshot:copy(worldRules(k)),weather:worldWeather(k)});log(k+": "+msg)}
+function setWorldRules(k,rs,p=null){if(k==="A"){rules=rs;preset=p}else{rulesB=rs;presetB=p}}
+function setWeather(k,v){if(k==="A")weather=v;else weatherB=v;change("환경 개입: "+WEATHERS[v],k);renderWeather();renderWorldControls();renderAll()}
+
+function toast(msg){let el=$("notice");el.textContent=msg;el.style.display="block";clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>el.style.display="none",2600)}
+const MISSION_LIMIT=60, MISSION_CREDIT=9;
+const MISSIONS={
+ balance:{name:"균형 사회",goals:[{key:"pop",title:"생존 개체",target:110,op:">=",unit:"명"},{key:"energy",title:"평균 에너지",target:45,op:">=",unit:""},{key:"gini",title:"식량 불평등",target:.42,op:"<=",unit:""}]},
+ survive:{name:"생존 사회",goals:[{key:"pop",title:"생존 개체",target:125,op:">=",unit:"명"},{key:"energy",title:"평균 에너지",target:43,op:">=",unit:""},{key:"deaths",title:"누적 사망",target:10,op:"<=",unit:"명"}]},
+ cooperate:{name:"협력 사회",goals:[{key:"shares",title:"누적 공유",target:1200,op:">=",unit:"회"},{key:"pop",title:"생존 개체",target:105,op:">=",unit:"명"},{key:"gini",title:"식량 불평등",target:.55,op:"<=",unit:""}]}
+};
+const CRISES=[
+ {day:12,title:"메마른 땅",short:"가뭄",desc:"두 세계의 식량 자원이 45% 사라졌고 재생 속도가 감소했습니다. 내 사회를 어떻게 보호할까요?",options:[
+ {id:"irrigate",name:"관개 시설 건설",cost:4,desc:"선택한 사회의 가뭄을 해소하고 식량 재생을 평상시로 복원합니다."},
+ {id:"aid",name:"긴급 식량 배급",cost:3,desc:"식량이 가장 적은 개체 최대 40명에게 외부 비축 식량 5개씩 지급합니다."},
+ {id:"wait",name:"자율 대응에 맡기기",cost:0,desc:"가뭄 조건을 유지하고 정책 포인트를 아낍니다."}]},
+ {day:28,title:"식량 저장고 붕괴",short:"식량 위기",desc:"두 세계의 보유 식량 중 25%가 사라지고 지도 위 식량도 45% 줄었습니다. 보유 자원을 어떻게 배분할까요?",options:[
+ {id:"warehouse",name:"공동 창고 운영",cost:4,desc:"보유 식량을 고르게 재분배합니다. 전체 보유 식량량은 유지됩니다."},
+ {id:"survival",name:"생존 전략 전환",cost:3,desc:"행동 규칙을 생존 우선 방식으로 바꿉니다. 기존 규칙을 대체합니다."},
+ {id:"upgrade",name:"시설 레벨업",cost:4,desc:"내 시설을 LV.2로 업그레이드합니다. 효과 범위가 5칸에서 8칸으로 넓어지고 효과량이 증가합니다."},
+ {id:"wait",name:"기존 규칙 유지",cost:0,desc:"새로운 정책 없이 지금의 행동 규칙으로 위기를 이겨냅니다."}]},
+ {day:44,title:"다시 찾아온 기회",short:"회복기",desc:"두 세계의 식량 재생 환경이 평상시로 돌아왔습니다. 남은 포인트로 마지막 회복 정책을 결정하세요.",options:[
+ {id:"fertile",name:"자원 재생 투자",cost:5,desc:"환경을 풍요의 계절로 바꿔 식량 재생 속도를 증가시킵니다."},
+ {id:"cooperation",name:"협력 규칙 도입",cost:3,desc:"행동 규칙을 협력 사회 방식으로 바꿉니다. 기존 규칙을 대체합니다."},
+ {id:"wait",name:"현재 상태 유지",cost:0,desc:"추가 개입을 하지 않고 현재 규칙으로 마지막 16일을 진행합니다."}]}
+];
+let mission=null,quickTimer=null,quickDeadline=0;
+const QUICK_STRATEGIES={
+ cooperation:{name:"나눔형",facility:"depot",rules:[R("hungry","eat"),R("neighborHungry","share"),R("food","gather"),R("always","seek")],policies:["aid","warehouse","wait"]},
+ competition:{name:"경쟁형",facility:"farm",rules:[R("hungry","eat"),R("neighbor","steal"),R("food","gather"),R("always","seek")],policies:["irrigate","upgrade","wait"]},
+ survival:{name:"저축형",facility:"clinic",rules:[R("hungry","eat"),R("neighborRich","trade"),R("food","gather"),R("always","seek")],policies:["irrigate","wait","fertile"]}
+};
+function clearQuickTimer(){clearInterval(quickTimer);quickTimer=null}
+function showScreen(mode){document.body.classList.toggle("home-screen",mode==="home");document.body.classList.toggle("quick-mode",mode==="quick");document.body.classList.remove("quick-expanded","quick-finished");$("quickData").textContent="상세 데이터";$("quickData").setAttribute("aria-expanded","false")}
+function goHome(){clearQuickTimer();stop();if($("crisisDialog").open)$("crisisDialog").close();mission=null;showScreen("home");$("advancedMenu").hidden=true;$("advancedToggle").setAttribute("aria-expanded","false");window.scrollTo(0,0)}
+function enterLab(mode){clearQuickTimer();stop();if(mission)leaveMission();showScreen("lab");setMode(mode==="compare");resetWorlds();renderRules();$("missionPanel").hidden=mode!=="duel";window.scrollTo(0,0)}
+function quickStart(id="cooperation"){
+ if(!QUICK_STRATEGIES[id])id="cooperation";
+ clearQuickTimer();stop();showScreen("quick");$("missionPanel").hidden=false;$("speed").value="220";
+ beginMission("balance",QUICK_STRATEGIES[id].rules,id,null,true);
+ window.scrollTo(0,0);start()
+}
+function quickDefault(c){const preferred=QUICK_STRATEGIES[mission.strategy].policies[CRISES.indexOf(c)];return c.options.find(o=>o.id===preferred&&o.cost<=mission.credit)||c.options.find(o=>o.id==="wait")}
+function showQuickCrisis(c){
+ const chosen=quickDefault(c);$("quickCrisisTitle").textContent=c.day+"일차 · "+c.title;$("quickCrisisDesc").textContent=c.desc+" · AI: "+mission.aiChoices.at(-1).name;
+ $("quickPolicyCards").innerHTML="";for(const o of c.options){const b=document.createElement("button");b.className="quick-policy"+(o.id===chosen.id?" default":"");b.disabled=o.cost>mission.credit;const short={irrigate:"가뭄 해소",aid:"최대 40명 식량 지원",warehouse:"식량 균등 분배",survival:"저축형으로 전환",upgrade:"시설 범위·효과 강화",fertile:"식량 재생 증가",cooperation:"나눔형으로 전환",wait:"포인트 아끼기"};b.innerHTML=o.name+"<b>"+o.cost+"점 · "+short[o.id]+(o.id===chosen.id?" · 기본":"")+"</b>";b.title=o.desc;b.onclick=()=>choosePolicy(o.id);$("quickPolicyCards").append(b)}
+ clearQuickTimer();quickDeadline=performance.now()+15000;
+ const countdown=()=>{if(!mission?.quick||mission.pending!==c){clearQuickTimer();return}let secs=Math.max(0,Math.ceil((quickDeadline-performance.now())/1000));$("quickCountdown").textContent=secs+"초 뒤 자동 선택 · "+mission.credit+"점 남음";if(!secs){clearQuickTimer();choosePolicy(chosen.id)}};
+ countdown();quickTimer=setInterval(countdown,200)
+}
+function recordAlternative(c,o){
+ // Replay only this policy interval from the exact pre-choice state, using the same seed.
+ if(!mission.quick)return;
+ const alternative=o.id==="wait"?c.options.find(x=>x.id!=="wait"&&x.cost<=mission.credit):c.options.find(x=>x.id==="wait");
+ if(!alternative)return;
+ const end=CRISES.find(x=>x.day>c.day)?.day||MISSION_LIMIT,v=isolatedWorld(A),state=applyPolicy(v,copy(rules),preset,weather,alternative);
+ simulateTo(v,state.rs,state.env,c.day,end);
+ mission.scenes.push({day:c.day,end,title:c.title,actualName:o.name,altName:alternative.name,alt:metrics(v),actual:null,ai:null})
+}
+function closeSceneAt(d){
+ if(!mission?.quick)return;
+ const scene=mission.scenes.find(s=>s.end===d&&!s.actual);if(scene){scene.actual=metrics(A);scene.ai=metrics(B)}
+}
+function renderDecisiveScene(){
+ if(!mission?.quick||mission.phase!=="complete"){$("decisiveScene").hidden=true;return}
+ const type=mission.type,scenes=mission.scenes.filter(x=>x.actual);
+ const score=m=>duelScore(type,m),finalA=metrics(A),finalB=metrics(B);
+ const contribution=(g,m)=>m.pop?g.weight*clamp(g.ratio(m),0,1):0;
+ const gaps=DUEL_SCORING[type].map(g=>({name:g.label,gap:contribution(g,finalA)-contribution(g,finalB)})).sort((a,b)=>Math.abs(b.gap)-Math.abs(a.gap));
+ const biggest=gaps[0];$("resultWhy").textContent=Math.abs(biggest.gap)<.05?"양쪽의 최종 항목 점수가 거의 같았어요.":"최종 점수 차이가 가장 큰 항목: "+biggest.name+". "+(biggest.gap>0?"내 사회":"AI 사회")+"가 이 항목에서 "+Math.abs(biggest.gap).toFixed(1)+"점 앞섰어요.";
+ if(!scenes.length){$("decisiveScene").hidden=true;return}
+ const scene=scenes.slice().sort((a,b)=>Math.abs(score(b.actual)-score(b.alt))-Math.abs(score(a.actual)-score(a.alt))||Math.abs(b.actual.pop-b.alt.pop)-Math.abs(a.actual.pop-a.alt.pop))[0];
+ const d=Math.round((score(scene.actual)-score(scene.alt))*10)/10,p=scene.actual.pop-scene.alt.pop;
+ $("decisiveScene").hidden=false;
+ $("sceneTitle").textContent=scene.day+"일차, "+scene.actualName+"의 결과";
+ $("sceneImpact").innerHTML='<div><strong class="'+(d<0?"negative":"")+'">'+(d>0?"+":"")+d.toFixed(1)+'<small>점</small></strong><span>대안 대비 점수</span></div><div><strong class="'+(p<0?"negative":"")+'">'+(p>0?"+":"")+p+'<small>명</small></strong><span>대안 대비 생존자</span></div>';
+ $("sceneKind").textContent=d<-.05?"아쉬운 선택":d>.05?"잘한 선택":"영향이 작은 선택";$("sceneText").textContent="‘"+scene.altName+"’"+((scene.altName.charCodeAt(scene.altName.length-1)-0xAC00)%28?"을":"를")+" 골랐다면 "+(Math.abs(d)<=.05?"점수가 거의 같았어요.":"점수가 "+Math.abs(d).toFixed(1)+"점 더 "+(d<0?"높았어요.":"낮았어요."))+" ("+scene.day+"~"+scene.end+"일차, 동일 조건 비교)";
+ $("sceneCompare").innerHTML='<div><small>실제: '+scene.actualName+'</small><strong>'+score(scene.actual).toFixed(1)+'점</strong><small>생존 '+scene.actual.pop+'명</small></div><div><small>가상: '+scene.altName+'</small><strong>'+score(scene.alt).toFixed(1)+'점</strong><small>생존 '+scene.alt.pop+'명</small></div>';
+ $("sceneNote").textContent="해당 위기부터 다음 위기 직전까지의 동일 시드·단일 정책 비교입니다. 최종 승패 전체의 원인을 증명하는 것은 아닙니다."
+}
+function renderQuick(){
+ const q=Boolean(mission?.quick);document.body.classList.toggle("quick-finished",q&&mission.phase==="complete");$("quickCrisis").hidden=!(q&&mission.pending);
+ if(!q)return;
+ for(const b of $("quickStrategy").querySelectorAll("[data-strategy]")){const active=b.dataset.strategy===mission.strategy;b.classList.toggle("active",active);b.disabled=active;b.setAttribute("aria-pressed",String(active))}
+ $("missionRun").textContent=running?"일시정지":mission.phase==="complete"?"대결 종료":mission.pending?"정책 선택 중":"계속 실행";
+ $("missionReplay").textContent="다시 대결";
+}
+const DUEL_SCORING={
+ balance:[{label:"인구",weight:45,ratio:m=>m.pop/150,denom:"150명"},{label:"에너지",weight:30,ratio:m=>m.energy/100,denom:"100"},{label:"공정성",weight:25,ratio:m=>m.stock>0?1-m.gini:0,denom:"1−지니계수"}],
+ survive:[{label:"인구",weight:65,ratio:m=>m.pop/180,denom:"180명"},{label:"에너지",weight:20,ratio:m=>m.energy/100,denom:"100"},{label:"사망 억제",weight:15,ratio:m=>1-m.deaths/100,denom:"1−사망/100"}],
+ cooperate:[{label:"공유",weight:40,ratio:m=>m.shares/1800,denom:"1800회"},{label:"인구",weight:35,ratio:m=>m.pop/150,denom:"150명"},{label:"공정성",weight:25,ratio:m=>m.stock>0?1-m.gini:0,denom:"1−지니계수"}]
+};
+function duelScore(type,m){
+ if(!m.pop)return 0;
+ return Math.round(DUEL_SCORING[type].reduce((sum,x)=>sum+x.weight*clamp(x.ratio(m),0,1),0)*10)/10
+}
+function scoringText(type){return DUEL_SCORING[type].map(x=>x.label+" "+x.weight+"점 ("+x.denom+")").join(" · ")+" · 각 항목 0–최대점으로 제한, 멸종 시 0점"}
+function scoreStats(m){return "생존 "+m.pop+"명 · 에너지 "+m.energy.toFixed(0)+" · 공유 "+m.shares+"회 · 지니 "+m.gini.toFixed(2)+" · 사망 "+m.deaths+"명"}
+function isolatedWorld(w){const next=structuredClone(w);next.metrics=[];return next}
+function simulateTo(w,rs,env,start,end){for(let d=start+1;d<=end;d++)tickWorld(w,rs,d,env);return w}
+function shockWorld(w,env,c){
+ if(c.day===12){env="drought";for(let i=0;i<N;i++)w.food[i]*=.55;w.visualVersion++}
+ if(c.day===28){for(let i=0;i<N;i++)w.food[i]*=.55;for(const a of w.agents)a.stock-=Math.floor(a.stock*.25);w.visualVersion++}
+ if(c.day===44)env="normal";
+ return env
+}
+function applyPolicy(w,rs,p,env,o){
+ let desc=o.desc;
+ if(o.id==="irrigate")env="normal";
+ if(o.id==="fertile")env="fertile";
+ if(o.id==="upgrade"&&w.facility){w.facility.level=2;desc=FACILITIES[w.facility.kind].name+" LV.2 달성 · 범위 8칸 · 효과량 증가."}
+ if(o.id==="aid"){let recipients=w.agents.slice().sort((a,b)=>a.stock-b.stock||a.energy-b.energy||a.id-b.id).slice(0,40),total=0;for(const a of recipients){let count=Math.min(5,30-a.stock);a.stock+=count;total+=count}desc="개체 "+recipients.length+"명에게 외부 식량 "+total+"개를 지급했습니다."}
+ if(o.id==="warehouse"){let total=w.agents.length?fairSplit(w.agents):0;desc="식량 총 "+total+"개를 생존 개체 "+w.agents.length+"명에게 균등하게 재배분했습니다."}
+ if(o.id==="survival"||o.id==="cooperation"){p=o.id;rs=copy(mission?.quick?QUICK_STRATEGIES[p].rules:PRESETS[p].rules)}
+ return {rs,p,env,desc}
+}
+function chooseInitialAI(type,w){
+ let candidates=Object.entries(mission?.quick?QUICK_STRATEGIES:PRESETS).map(([id,p])=>{
+  let v=isolatedWorld(w);if(mission?.quick){const site=facilitySites(w).at(-1);v.facility=newFacility(p.facility,site.x,site.y)}simulateTo(v,p.rules,"normal",0,CRISES[0].day);
+  let m=metrics(v);return {id,name:p.name,score:duelScore(type,m),pop:m.pop,energy:m.energy,remaining:9,facility:v.facility?newFacility(v.facility.kind,v.facility.x,v.facility.y):null}
+ });
+ candidates.sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));return {best:candidates[0],candidates}
+}
+function chooseAIFacility(type,w,rs){
+ let candidates=[];
+ for(const site of facilitySites(w))for(const kind of Object.keys(FACILITIES)){
+  const v=isolatedWorld(w);v.facility=newFacility(kind,site.x,site.y);simulateTo(v,rs,"normal",0,CRISES[0].day);
+  const m=metrics(v);candidates.push({id:kind+"-"+site.x+"-"+site.y,name:FACILITIES[kind].name+" · "+site.name,score:duelScore(type,m),pop:m.pop,facility:newFacility(kind,site.x,site.y)})
+ }
+ candidates.sort((a,b)=>b.score-a.score||b.pop-a.pop||a.id.localeCompare(b.id));return {best:candidates[0],candidates}
+}
+// Explore all affordable future policy sequences, using only the AI world's cloned state.
+// The same shock and intervention functions are used in forecasts and the actual match.
+function evaluatePolicies(type,w,rs,p,env,credit,ci){
+ const c=CRISES[ci],next=CRISES[ci+1],end=next?next.day:MISSION_LIMIT;
+ return c.options.filter(o=>o.cost<=credit).map(o=>{
+  const v=isolatedWorld(w),state=applyPolicy(v,rs,p,env,o),left=credit-o.cost;
+  simulateTo(v,state.rs,state.env,c.day,end);
+  if(next&&!mission?.quick){
+   state.env=shockWorld(v,state.env,next);
+   const best=evaluatePolicies(type,v,state.rs,state.p,state.env,left,ci+1)[0];
+   return {id:o.id,name:o.name,score:best.score,remaining:best.remaining,pop:best.pop,energy:best.energy,path:[o.name,...best.path]}
+  }
+  const m=metrics(v);return {id:o.id,name:o.name,score:duelScore(type,m),remaining:left,pop:m.pop,energy:m.energy,path:[o.name]}
+ }).sort((a,b)=>b.score-a.score||b.remaining-a.remaining||a.id.localeCompare(b.id))
+}
+function pickAIPolicy(c){
+ let candidates=evaluatePolicies(mission.type,B,rulesB,presetB,weatherB,mission.aiCredit,CRISES.indexOf(c)),best=candidates[0],o=c.options.find(x=>x.id===best.id);
+ let state=applyPolicy(B,rulesB,presetB,weatherB,o);
+ setWorldRules("B",state.rs,state.p);weatherB=state.env;mission.aiCredit-=o.cost;
+ const horizon=mission.quick?(CRISES.find(x=>x.day>day)?.day||MISSION_LIMIT):MISSION_LIMIT;
+ mission.aiChoices.push({day,c:c.title,name:o.name,cost:o.cost,desc:state.desc,forecast:best.score,horizon,candidates});
+ mission.aiThought="DAY "+day+" · "+o.name+" 선택 ("+o.cost+"점). "+(mission.quick?"다음 위기 또는 결승("+horizon+"일차)까지 각 정책을":"가능한 정책 조합을 60일까지")+" 가상 실행한 결과 예상 "+best.score.toFixed(1)+"점으로 가장 유리합니다.";
+ mission.aiCandidates=candidates;
+ change("AI 정책: "+o.name+" ("+o.cost+"점) · "+state.desc,"B")
+}
+
+const inMission=()=>mission!==null;
+const goalValue=(goal,m)=>m[goal.key];
+const goalPass=(goal,m)=>goal.op===">="?goalValue(goal,m)>=goal.target:goalValue(goal,m)<=goal.target;
+const formatGoal=(g,n)=>g.key==="gini"?n.toFixed(2):Math.round(n)+g.unit;
+function missionPreview(){const type=$("missionType").value||"balance";$("missionPreview").textContent="승리 점수: "+scoringText(type)}
+function missionLocks(){
+ let active=inMission(),locked=active&&day>0;
+ for(const k of ["A","B"]){
+  let editable=!active||(k==="A"&&!locked&&mission.phase==="playing");
+  $("localControls"+k).classList.toggle("read-only",!editable);
+  $("worldRuleSummary"+k).textContent=(!editable?(active&&k==="B"?"AI 규칙 보기":"적용 규칙 보기"):"규칙 직접 편집")+" ("+worldRules(k).length+"개)";
+  $("worldPreset"+k).disabled=!editable;$("worldWeather"+k).disabled=active;
+  ["worldCond","worldAct","worldAdd","worldReset"].forEach(id=>$(id+k).disabled=!editable);
+  let list=$("worldRuleList"+k);
+  for(const b of list.querySelectorAll("button")){if(!editable){b.disabled=true;b.dataset.missionLocked="1"}else if(b.dataset.missionLocked){delete b.dataset.missionLocked;/* restored when renderWorldControls rebuilds */}}
+ }
+ $("comparisonExplain").textContent=active?"두 사회의 초기 조건·정책 예산·위기는 동일합니다. AI는 자신의 사회만 분석하여 결정을 내립니다.":"두 세계의 초기 시드·개체·지형은 동일합니다. 각 세계의 행동 규칙과 환경은 독립적으로 설정할 수 있습니다.";
+ $("localTitleA").textContent=active?"내 사회 · 규칙 설정":"A 조건 설정";$("localTitleB").textContent=active?"AI 사회 · 현재 규칙":"B 조건 설정";
+ $("aiLocalNote").hidden=!active;$("aiLocalNote").textContent=active?(day===0?"AI는 "+(mission.quick?3:8)+"가지 규칙을 가상 실행해 선택했습니다.":"AI는 위기 때 스스로 정책을 결정합니다."):"";
+ $("chartA").textContent=active?"● 나의 사회":"● A 설계 세계";$("chartB").textContent=active?"● AI 사회":"● B 대조군";
+ $("singleMode").disabled=active;$("compareSeed").disabled=active;$("compareAmount").disabled=active;$("compareApplySeed").disabled=active;
+}
+function renderMission(){
+ $("missionLanding").hidden=inMission();$("missionActive").hidden=!inMission();
+ if(!inMission()){$("compareSetup").hidden=!compare;missionLocks();return}
+ let conf=MISSIONS[mission.type],m=metrics(A),b=metrics(B),complete=mission.phase==="complete",pending=mission.pending!==null;
+ let aScore=duelScore(mission.type,m),bScore=duelScore(mission.type,b),delta=Math.round((aScore-bScore)*10)/10;
+ $("humanScore").textContent=aScore.toFixed(1);$("aiScore").textContent=bScore.toFixed(1);$("humanFill").style.width=aScore+"%";$("aiFill").style.width=bScore+"%";
+ $("humanStats").textContent=mission.quick?"생존 "+m.pop+"명 · 에너지 "+m.energy.toFixed(0):scoreStats(m);$("aiStats").textContent=mission.quick?"생존 "+b.pop+"명 · 에너지 "+b.energy.toFixed(0):scoreStats(b);$("aiBudget").textContent=mission.aiCredit;
+ $("duelLead").textContent=delta===0?"동점 · "+(day===0?"같은 출발 조건":"현재 점수 동일"):(delta>0?"내 사회":"AI 사회")+" "+Math.abs(delta).toFixed(1)+"점 "+(complete?"차이로 승리":"앞서는 중");
+ $("aiThought").textContent=mission.aiThought||"AI 전략을 계산하고 있습니다.";
+ const candHtml=mission.aiCandidates.map((c,i)=>'<div class="ai-candidate '+(i===0?"chosen":"")+'"><div>'+c.name+(i===0?" · 선택":"")+(c.path?'<br><small>'+c.path.join(" · ")+'</small>':'')+'</div><b>'+c.score.toFixed(1)+'점</b></div>').join("");
+ if($("aiCandidates").dataset.last!==candHtml){$("aiCandidates").innerHTML=candHtml;$("aiCandidates").dataset.last=candHtml}
+
+ $("missionTitle").textContent=conf.name+(complete?" · 대결 종료":" · 60일 대결");
+ $("missionBudget").textContent=mission.credit;$("missionDay").textContent="DAY "+day+" / "+MISSION_LIMIT;
+ $("missionFill").style.width=clamp(day/MISSION_LIMIT*100,0,100)+"%";
+ let next=CRISES.find(c=>c.day>day);
+ $("missionNext").textContent=pending?"정책을 선택해야 합니다":complete?"대결 결과 확정":next?next.day+"일차 · "+next.short:"60일차 · 최종 평가";
+ $("missionStops").innerHTML=[...CRISES.map(c=>({day:c.day,short:c.short})),{day:MISSION_LIMIT,short:"평가"}].map(c=>'<div class="mission-stop '+(pending&&mission.pending.day===c.day?"pending":day>=c.day?"done":"")+'"><b>DAY '+c.day+'</b>'+c.short+'</div>').join("");
+ $("missionGoals").innerHTML=DUEL_SCORING[mission.type].map(g=>{let a=m.pop?g.weight*clamp(g.ratio(m),0,1):0,bb=b.pop?g.weight*clamp(g.ratio(b),0,1):0;return '<div class="mission-goal"><label>'+g.label+' · '+g.weight+'점 만점</label><div class="duel-goal-scores"><span>나</span><strong>'+a.toFixed(1)+'</strong><span>AI</span><strong class="ai-value">'+bb.toFixed(1)+'</strong></div><small>'+g.denom+' 기준</small></div>'}).join("");
+ $("missionPending").hidden=!pending;
+ if(pending)$("missionPendingTitle").textContent="DAY "+mission.pending.day+" · "+mission.pending.title;
+ $("missionLast").textContent=mission.last||"내 지도에서 시설 종류·위치와 행동 규칙을 정하고 시뮬레이션 시작을 누르세요. 첫날부터는 위기 정책만 변경할 수 있습니다. AI도 같은 9점으로 자기 사회에 정책을 적용합니다.";
+ $("missionResult").hidden=!complete;$("finalScoreHero").hidden=!(complete&&mission.quick);
+ if(complete){$("finalScoreA").textContent=aScore.toFixed(1);$("finalScoreB").textContent=bScore.toFixed(1);$("finalPopA").textContent="생존 "+m.pop+"명";$("finalPopB").textContent="생존 "+b.pop+"명";$("missionResult").classList.toggle("duel-loss",delta<0);$("missionResultTitle").textContent=mission.quick?(delta>0?"AI를 이겼어요!":delta<0?"AI가 승리했어요":"무승부!"):(delta>0?"승리! AI보다 잘 키웠어요.":delta<0?"AI 승리! 다시 도전해 보세요.":"무승부! 두 사회가 동점입니다.");$("missionResultText").textContent=mission.quick?(delta===0?"60일 대결 · 같은 점수":"60일 대결 · "+Math.abs(delta).toFixed(1)+"점 차이"):"최종 점수: 나 "+aScore.toFixed(1)+" / AI "+bScore.toFixed(1)+" · 생존 개체: 나 "+m.pop+"명 / AI "+b.pop+"명. 남은 정책 점수: 나 "+mission.credit+" / AI "+mission.aiCredit+". 실제 시뮬레이션 결과로 승패를 판정했습니다."}
+ $("missionEdit").hidden=day>0;$("compareSetup").hidden=true;
+ $("missionAdvance").textContent=pending?"정책 결정":complete?"대결 종료":day===0?"첫 위기까지 진행":next?"다음 위기까지 진행":"60일까지 진행";
+ $("missionAdvance").disabled=complete;$("missionRun").disabled=complete||pending;$("missionRun").textContent=running?"일시정지":"실시간 실행";
+ $("play").disabled=complete||pending;$("step").disabled=complete||pending;$("jump").disabled=complete||pending;
+ missionLocks();renderQuick();if(complete)renderDecisiveScene()
+}
+function beginMission(type,initialRules=null,initialPreset=null,initialFacility=null,quick=false){
+ if(!MISSIONS[type])type="balance";
+ clearQuickTimer();stop();if($("crisisDialog").open)$("crisisDialog").close();
+ mission={quick,strategy:initialPreset||"cooperation",scenes:[],type,credit:MISSION_CREDIT,aiCredit:MISSION_CREDIT,phase:"playing",pending:null,choices:[],aiChoices:[],aiThought:"",aiCandidates:[],last:"",startRules:null,startPreset:null,playerFacility:null,aiFacility:null,buildSites:[]};buildingMode=false;
+ seed=2026;initial=100;$("seed").value=seed;$("amount").value=initial;
+ setWorldRules("A",initialRules?copy(initialRules):copy(PRESETS.cooperation.rules),initialRules?initialPreset:"cooperation");
+ weather="normal";weatherB="normal";
+ const base=createWorld();mission.buildSites=facilitySites(base);const defaultSite=mission.buildSites.at(-1);
+ mission.playerFacility=initialFacility?newFacility(initialFacility.kind,initialFacility.x,initialFacility.y):newFacility(quick?QUICK_STRATEGIES[mission.strategy].facility:"farm",defaultSite.x,defaultSite.y);
+ const plan=chooseInitialAI(type,base),best=plan.best;
+ setWorldRules("B",copy((quick?QUICK_STRATEGIES:PRESETS)[best.id].rules),best.id);
+ const facilityPlan=quick?{best:{...best,name:FACILITIES[best.facility.kind].name,facility:best.facility},candidates:plan.candidates}:chooseAIFacility(type,base,rulesB);mission.aiFacility=copy(facilityPlan.best.facility);mission.aiFacilityPlan=facilityPlan;
+ mission.aiThought="초기 전략: "+best.name+" + "+facilityPlan.best.name+". "+(quick?"플레이어와 동일한 3가지 전략·시설 조합을":"8가지 규칙과 "+facilityPlan.candidates.length+"개 시설·위치 조합을")+" 12일간 가상 실행해 선택했습니다. 시설 포함 예상 "+facilityPlan.best.score.toFixed(1)+"점.";
+ mission.aiCandidates=facilityPlan.candidates;mission.aiInitial=plan;
+ setMode(true);resetWorlds();renderRules();renderMission();
+ if(!quick){$("missionPanel").scrollIntoView({behavior:"smooth",block:"start"});toast("대결 준비 완료! 내 시설과 규칙을 선택하세요.")}
+}
+function restartMission(){if(!mission){resetWorlds();return}if(mission.quick){quickStart(mission.strategy);return}let type=mission.type,rs=mission.startRules||copy(rules),pr=mission.startRules?mission.startPreset:preset;beginMission(type,rs,pr,mission.playerFacility)}
+function leaveMission(){clearQuickTimer();stop();if($("crisisDialog").open)$("crisisDialog").close();buildingMode=false;mission=null;if(A)A.facility=null;if(B)B.facility=null;$("play").disabled=false;$("step").disabled=false;$("jump").disabled=false;renderRules();renderAll();toast("자유 실험으로 전환했습니다.")}
+function openCrisis(){if(!mission||!mission.pending)return;let c=mission.pending;if(mission.quick){if(!quickTimer)showQuickCrisis(c);return}
+ $("crisisDay").textContent="DAY "+c.day+" · "+(CRISES.indexOf(c)+1)+"번째 위기";$("crisisTitle").textContent=c.title;$("crisisDescription").textContent=c.desc+" AI의 선택: "+mission.aiChoices.at(-1).name+".";$("crisisCredit").textContent=mission.credit+"점";
+ let list=$("crisisOptions");list.innerHTML="";for(const o of c.options){let b=document.createElement("button");b.className="crisis-option";b.disabled=o.cost>mission.credit;b.innerHTML='<div><strong>'+o.name+'</strong><span>'+o.desc+'</span></div><em>'+o.cost+'점</em>';b.onclick=()=>choosePolicy(o.id);list.append(b)}
+ if(!$("crisisDialog").open)$("crisisDialog").showModal()
+}
+function crisisShock(c){
+ weather=shockWorld(A,weather,c);weatherB=shockWorld(B,weatherB,c);
+ change("공통 위기: "+c.title,"A");change("공통 위기: "+c.title,"B");
+ mission.pending=c;stop();pickAIPolicy(c);
+ mission.last="DAY "+day+" · "+c.title+" 발생. AI는 "+mission.aiChoices.at(-1).name+" 정책을 선택했습니다. 내 정책을 결정하세요.";
+ A.metrics[A.metrics.length-1]={day,...metrics(A)};B.metrics[B.metrics.length-1]={day,...metrics(B)};
+ renderWeather();renderRules();renderAll();openCrisis()
+}
+function choosePolicy(id){
+ if(!mission||!mission.pending)return;let c=mission.pending,o=c.options.find(x=>x.id===id);if(!o||o.cost>mission.credit)return;
+ clearQuickTimer();recordAlternative(c,o);mission.credit-=o.cost;let state=applyPolicy(A,rules,preset,weather,o),desc=state.desc;
+ setWorldRules("A",state.rs,state.p);weather=state.env;
+ mission.choices.push({day,c:c.title,name:o.name,cost:o.cost,desc});mission.pending=null;mission.last="DAY "+day+" · 내 정책: "+o.name+" ("+o.cost+"점). AI 정책: "+mission.aiChoices.at(-1).name+". "+desc;
+ change("내 정책: "+o.name+" ("+o.cost+"점) · "+desc,"A");
+ A.metrics[A.metrics.length-1]={day,...metrics(A)};B.metrics[B.metrics.length-1]={day,...metrics(B)};
+ if($("crisisDialog").open)$("crisisDialog").close();renderWeather();renderRules();renderAll();if(mission.quick){start()}else toast(o.name+" 적용 완료. 다음 날로 진행하세요.")
+}
+function finishMission(){if(!mission)return;clearQuickTimer();mission.phase="complete";mission.pending=null;mission.last="60일 대결이 끝났습니다. 점수와 정책 이력을 비교하세요.";stop();renderAll();if(mission.quick){window.scrollTo({top:0,behavior:"smooth"})}else $("missionPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+function missionAdvance(){if(!mission)return;if(mission.pending){openCrisis();return}if(mission.phase==="complete")return;stop();let end=CRISES.find(c=>c.day>day)?.day||MISSION_LIMIT;step(Math.max(1,end-day))}
+function initMission(){
+ $("missionType").value="balance";missionPreview();$("missionType").onchange=missionPreview;$("missionStart").onclick=()=>beginMission($("missionType").value);
+ $("missionEdit").onclick=()=>{$("localControlsA").scrollIntoView({behavior:"smooth",block:"start"});$("buildFarm").focus({preventScroll:true})};$("missionAdvance").onclick=missionAdvance;$("missionRun").onclick=()=>toggle();$("missionReplay").onclick=restartMission;$("missionExit").onclick=leaveMission;$("missionOpenCrisis").onclick=openCrisis;$("crisisLater").onclick=()=>$("crisisDialog").close();
+}
+function resetWorlds(){
+ stop();animStart=0;day=0;A=createWorld();B=createWorld();if(mission){A.facility=copy(mission.playerFacility);B.facility=copy(mission.aiFacility)}selected=null;logs=[];changes=[];history={A:copy(rules),B:copy(rulesB),weatherA:weather,weatherB};resetCaptions();pushHistory();
+ log("동일 초기 배치의 A/B 세계를 생성했습니다. 각 규칙과 환경을 유지합니다.");renderWeather();renderWorldControls();renderAll();
+}
+function neighbors(a,w){return w.agents.filter(b=>b!==a&&b.energy>0&&dist(a,b)<=2)}
+function condition(c,a,ns,w){switch(c){case "hungry":return a.energy<35;case "lowEnergy":return a.energy<60;case "rich":return a.stock>=12;case "neighborHungry":return ns.some(b=>b.energy<45);case "neighbor":return ns.length>0;case "trusted":return ns.some(b=>(a.trust[b.id]||0)>=2);case "betrayed":return ns.some(b=>(a.trust[b.id]||0)<=-2);case "food":return w.food[idx(a.x,a.y)]>=1;case "crowded":return ns.length>=4;case "poor":return a.stock<3;case "coop":return a.coop>=60;case "highEnergy":return a.energy>=70;case "neighborRich":return ns.some(b=>b.stock>=12);case "fewFood":return w.food[idx(a.x,a.y)]<2;case "sameGroup":return ns.some(b=>b.group===a.group);case "otherGroup":return ns.some(b=>b.group!==a.group);case "groupMeeting":return ns.length>=2;case "cooperativeNeighbors":return ns.length>0&&ns.filter(b=>b.coop>=60).length>ns.length/2;case "rpsLost":return a.lastRps==="loss";case "always":return true;default:return false}}
+function adjacent(a){let cells=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){let x=a.x+dx,y=a.y+dy;if(x>=0&&x<W&&y>=0&&y<H)cells.push({x,y})}return cells}
+function seek(a,w,d){let cells=adjacent(a);let best=cells.sort((u,v)=> (w.food[idx(v.x,v.y)]+rand(a.id,d,idx(v.x,v.y)+132))-(w.food[idx(u.x,u.y)]+rand(a.id,d,idx(u.x,u.y)+132)))[0];a.x=best.x;a.y=best.y;a.last="식량 탐색";a.activity="move"}
+function eat(a,w,d){if(a.stock>0){let n=Math.min(a.stock,3);a.stock-=n;a.energy=Math.min(100,a.energy+n*8);a.last="식량 "+n+"개 섭취";a.activity="eat"}else if(w.food[idx(a.x,a.y)]>=1){gather(a,w,d);a.last+=" (섭취할 식량 확보)"}else seek(a,w,d)}
+function gather(a,w,d){let z=idx(a.x,a.y),n=Math.min(4,Math.floor(w.food[z]),Math.max(0,30-a.stock));if(n>=1){a.stock+=n;w.food[z]-=n;a.last="식량 "+n+"개 채집";a.activity="gather"}else seek(a,w,d)}
+function link(w,a,b,kind,n){w.links.push({ax:a.x,ay:a.y,bx:b.x,by:b.y,kind,actor:a.id,target:b.id,amount:n});if(w.links.length>100)w.links.shift()}
+function transferFood(from,to,limit){let n=Math.max(0,Math.min(limit,from.stock,30-to.stock));from.stock-=n;to.stock+=n;return n}
+function fairSplit(agents){let ordered=agents.slice().sort((a,b)=>a.stock-b.stock||a.id-b.id),total=ordered.reduce((t,a)=>t+a.stock,0),base=Math.floor(total/ordered.length),remainder=total%ordered.length;ordered.forEach((a,i)=>{a.stock=base+(i<remainder?1:0)});return total}
+function socialPartner(a,ns,w,d,predicate=()=>true){return ns.filter(b=>!w.socialUsed.has(b.id)&&b.energy>0&&predicate(b)).sort((x,y)=>dist(a,x)-dist(a,y)||rand(a.id,d,3000+x.id)-rand(a.id,d,3000+y.id)||x.id-y.id)[0]}
+function recordSocial(w,kind,participants,summary,amount=0){
+ w.social[kind]++;w.daily[kind]++;let ids=participants.map(a=>a.id);
+ const entry={kind,summary,participants:ids,amount};w.socialEvents.push(entry);
+ for(const a of participants){w.socialUsed.add(a.id);a.lastInteraction=summary;a.socialKind=kind}
+ const a=participants[0];for(const b of participants.slice(1))link(w,a,b,kind,amount);
+ return true
+}
+function rpsHand(a,b,d){return Math.floor(rand(a.id,d,90000+b.id)*3)}
+function rpsOutcome(h1,h2){return h1===h2?0:(h1-h2+3)%3===1?1:-1}
+function setRpsStat(a,result,food){if(!a.rpsStats)a.rpsStats={win:0,loss:0,draw:0,food:0};a.rpsStats[result]++;a.rpsStats.food+=food;a.lastRps=result}
+function performSocial(action,a,ns,w,d){
+ if(w.socialUsed.has(a.id))return false;
+ let b=action==="repay"?socialPartner(a,ns,w,d,x=>(a.trust[x.id]||0)>=2&&x.stock<30):action==="trade"?socialPartner(a,ns,w,d,x=>((a.stock>=x.stock+2&&a.stock>=2&&x.stock<=28&&x.energy>4&&a.energy<=96)||(x.stock>=a.stock+2&&x.stock>=2&&a.stock<=28&&a.energy>4&&x.energy<=96))):socialPartner(a,ns,w,d);
+ if(!b)return false;
+ switch(action){
+ case "rps":{
+  const hands=["바위","보","가위"],ha=rpsHand(a,b,d),hb=rpsHand(b,a,d),out=rpsOutcome(ha,hb);
+  let n=0,summary="#"+a.id+"("+hands[ha]+") vs #"+b.id+"("+hands[hb]+"): ";
+  if(out===0){w.rpsDraws++;w.daily.rpsDraw++;setRpsStat(a,"draw",0);setRpsStat(b,"draw",0);summary+="무승부, 식량 이동 없음"}
+  else{const win=out===1?a:b,lose=out===1?b:a;n=transferFood(lose,win,3);w.rpsDecisive++;w.daily.rpsWin++;setRpsStat(win,"win",n);setRpsStat(lose,"loss",-n);summary+="#"+win.id+" 승리"+(n?(", 식량 "+n+"개 획득"):", 옮길 수 있는 식량 없음")}
+  a.activity="rps";a.last="가위바위보: "+summary;return recordSocial(w,"rps",[a,b],summary,n)
+ }
+ case "dilemma":{
+  const choose=(x,y)=>rand(x.id,d,130000+y.id)<clamp((x.coop+(x.trust[y.id]||0)*3)/100,.05,.95);
+  const ca=choose(a,b),cb=choose(b,a),pa=ca?(cb?3:0):(cb?5:1),pb=cb?(ca?3:0):(ca?5:1);
+  let beforeA=a.energy,beforeB=b.energy;a.energy=Math.min(100,a.energy+pa);b.energy=Math.min(100,b.energy+pb);
+  a.trust[b.id]=(a.trust[b.id]||0)+(cb?1:-2);b.trust[a.id]=(b.trust[a.id]||0)+(ca?1:-2);
+  let summary="#"+a.id+" "+(ca?"협력":"배신")+" / #"+b.id+" "+(cb?"협력":"배신")+" → 에너지 +"+(a.energy-beforeA).toFixed(1)+" / +"+(b.energy-beforeB).toFixed(1);
+  a.activity="dilemma";a.last=summary;return recordSocial(w,"dilemma",[a,b],summary)
+ }
+ case "trade":{
+  let seller=a.stock>=b.stock+2?a:b,buyer=seller===a?b:a;
+  if(seller.stock<2||buyer.stock>28||buyer.energy<=4||seller.energy>96)return false;
+  const n=transferFood(seller,buyer,2);if(n!==2)return false;
+  seller.energy+=4;buyer.energy-=4;seller.trust[buyer.id]=(seller.trust[buyer.id]||0)+1;buyer.trust[seller.id]=(buyer.trust[seller.id]||0)+1;
+  let summary="#"+seller.id+" 식량 2개 ↔ #"+buyer.id+" 에너지 4 교환";a.activity="trade";a.last=summary;return recordSocial(w,"trade",[a,b],summary,n)
+ }
+ case "split":{
+  let total=fairSplit([a,b]),summary="#"+a.id+"와 #"+b.id+"의 식량 "+total+"개를 "+a.stock+"개 / "+b.stock+"개로 균등분배";
+  a.trust[b.id]=(a.trust[b.id]||0)+1;b.trust[a.id]=(b.trust[a.id]||0)+1;a.activity="split";a.last=summary;
+  return recordSocial(w,"split",[a,b],summary)
+ }
+ case "joint":{
+  const cells=[...new Set([idx(a.x,a.y),idx(b.x,b.y)])];let total=0,got=[0,0];
+  // Alternate the receiving agent and subtract each actual harvested unit from the terrain.
+  const order=rand(a.id,d,2525)<.5?[0,1]:[1,0],agents=[a,b];
+  for(let r=0;r<2;r++)for(const j of order){if(agents[j].stock>=30)continue;let z=cells.slice().sort((x,y)=>w.food[y]-w.food[x])[0];if(w.food[z]>=1){w.food[z]-=1;agents[j].stock++;got[j]++;total++}}
+  if(!total)return false;
+  let summary="#"+a.id+"와 #"+b.id+"가 협동하여 식량 "+total+"개 채집 ("+got[0]+"개 / "+got[1]+"개)";
+  a.trust[b.id]=(a.trust[b.id]||0)+1;b.trust[a.id]=(b.trust[a.id]||0)+1;a.activity="joint";a.last=summary;
+  return recordSocial(w,"joint",[a,b],summary,total)
+ }
+ case "vote":{
+  const others=ns.filter(x=>!w.socialUsed.has(x.id)&&x.energy>0).sort((x,y)=>dist(a,x)-dist(a,y)||x.id-y.id).slice(0,4);
+  if(others.length<2)return false;const group=[a,...others],yes=group.filter(x=>x.coop>=50).length,passed=yes>group.length/2;
+  let total=group.reduce((t,x)=>t+x.stock,0);if(passed)fairSplit(group);
+  let summary=group.length+"명 투표·찬성 "+yes+"표 / 반대 "+(group.length-yes)+"표 → "+(passed?"식량 "+total+"개 균등 재분배 가결":"부결, 기존 보유량 유지");
+  a.activity="vote";a.last=summary;return recordSocial(w,"vote",group,summary)
+ }
+ case "repay":{
+  if(a.stock<1)return false;const n=transferFood(a,b,2);if(!n)return false;
+  b.trust[a.id]=(b.trust[a.id]||0)+2;a.trust[b.id]=(a.trust[b.id]||0)+1;
+  let summary="#"+a.id+"가 신뢰하는 #"+b.id+"에게 식량 "+n+"개 보답";a.activity="repay";a.last=summary;return recordSocial(w,"repay",[a,b],summary,n)
+ }
+ case "strength":{
+  let ae=a.energy,be=b.energy,n=0,summary="#"+a.id+"(에너지 "+ae.toFixed(0)+") vs #"+b.id+"("+be.toFixed(0)+"): ";
+  if(ae===be)summary+="무승부";else{let win=ae>be?a:b,lose=win===a?b:a;n=transferFood(lose,win,2);summary+="#"+win.id+" 승리"+(n?(", 식량 "+n+"개 획득"):", 옮길 수 있는 식량 없음")}
+  a.activity="strength";a.last=summary;return recordSocial(w,"strength",[a,b],summary,n)
+ }
+ }
+ return false
+}
+function perform(action,a,ns,w,d){
+ if(SOCIAL[action]){if(performSocial(action,a,ns,w,d))return;if(w.food[idx(a.x,a.y)]>=1&&a.stock<30)gather(a,w,d);else seek(a,w,d);a.last="상호작용 상대/자원 부족 → "+a.last;return}
+ switch(action){
+ case "eat":eat(a,w,d);break;
+ case "gather":gather(a,w,d);break;
+ case "seek":seek(a,w,d);break;
+ case "share":{let b=ns.slice().sort((x,y)=>x.energy-y.energy||x.stock-y.stock)[0];if(b&&a.stock>=2){let n=Math.min(4,a.stock-1,30-b.stock);if(n>0){a.stock-=n;b.stock+=n;b.trust[a.id]=(b.trust[a.id]||0)+2;a.trust[b.id]=(a.trust[b.id]||0)+1;w.shares++;a.activity="share";a.last="개체 #"+b.id+"에게 식량 "+n+"개 공유";link(w,a,b,"share",n);break}}a.last="공유 불가 → 식량 탐색";seek(a,w,d);a.last="공유 불가 → 식량 탐색";break}
+ case "steal":{let b=ns.slice().sort((x,y)=>y.stock-x.stock)[0];if(b&&b.stock>0&&a.stock<30){let n=Math.min(3,b.stock,30-a.stock);b.stock-=n;a.stock+=n;b.trust[a.id]=(b.trust[a.id]||0)-3;a.trust[b.id]=(a.trust[b.id]||0)-1;w.steals++;a.activity="steal";link(w,a,b,"steal",n);a.last="개체 #"+b.id+"에게서 식량 "+n+"개 탈취";break}seek(a,w,d);a.last="탈취 불가 → 식량 탐색";break}
+ case "join":{let b=ns.slice().sort((x,y)=>(a.trust[y.id]||0)-(a.trust[x.id]||0)||dist(a,x)-dist(a,y))[0];if(!b){seek(a,w,d);break}const p=adjacent(a).sort((x,y)=>dist(x,b)-dist(y,b))[0];a.x=p.x;a.y=p.y;a.last="개체 #"+b.id+"에게 접근";a.activity="move";break}
+ case "avoid":{let b=ns.slice().sort((x,y)=>(a.trust[x.id]||0)-(a.trust[y.id]||0))[0];if(!b){seek(a,w,d);break}const p=adjacent(a).sort((x,y)=>dist(y,b)-dist(x,b))[0];a.x=p.x;a.y=p.y;a.last="개체 #"+b.id+" 회피";a.activity="move";break}
+ case "rest":a.energy=Math.min(100,a.energy+2.6);a.last="휴식";a.activity="rest";break;
+ default:{let cells=adjacent(a),p=cells[Math.floor(rand(a.id,d,44)*cells.length)];a.x=p.x;a.y=p.y;a.last="무작위 탐색";a.activity="move"}
+ }
+}
+function tickWorld(w,rs,d,localWeather="normal"){
+ w.links=[];w.events=[];w.socialUsed=new Set();w.socialEvents=[];w.daily={move:0,gather:0,eat:0,share:0,steal:0,birth:0,death:0,...emptySocial(),rpsDraw:0,rpsWin:0};w.visualVersion++;
+ let dailyBirths=0,dailyDeaths=0;
+ for(const a of w.agents){a.oldX=a.x;a.oldY=a.y;a.activity="rest";a.socialKind=null;}
+ const regen=localWeather==="drought"?.045:localWeather==="fertile"?1.1:.38;
+ for(let i=0;i<N;i++)w.food[i]=Math.min(w.cap[i],w.food[i]+regen*(.25+w.cap[i]/14));
+ applyFacility(w);
+ let list=w.agents.slice().sort((a,b)=>rand(a.id,d,777)-rand(b.id,d,777)),born=[];
+ for(const a of list){
+  if(a.energy<=0)continue;a.age++;
+  a.energy=clamp(a.energy-3.6,0,100);
+  if(a.energy<=0){dailyDeaths++;w.daily.death++;w.events.push({x:a.x,y:a.y,kind:"death",group:a.group});continue}
+  let ns=neighbors(a,w),hit=rs.find(r=>condition(r.c,a,ns,w))||R("always","explore");
+  a.reason=CONDITIONS[hit.c]+" → "+ACTIONS[hit.a];perform(hit.a,a,ns,w,d);
+ if(a.x!==a.oldX||a.y!==a.oldY)w.daily.move++;
+ if(["gather","eat","share","steal"].includes(a.activity))w.daily[a.activity]++;
+
+  if(a.energy>=50&&a.stock>=15&&a.age>=7&&rand(a.id,d,57)<.012&&w.agents.length+born.length<MAX){
+   a.stock-=8;a.energy-=15;let id=w.nextId++;born.push({id,x:a.x,y:a.y,group:a.group,energy:58,stock:6,coop:clamp(a.coop+Math.floor(rand(id,d,21)*21)-10,0,100),age:0,trust:{},last:"태어남",reason:"개체 #"+a.id+" 번식",parent:a.id});dailyBirths++;w.daily.birth++;w.events.push({x:a.x,y:a.y,kind:"birth",group:a.group});
+  }
+ }
+ w.agents=w.agents.filter(a=>a.energy>0).concat(born);w.births+=dailyBirths;w.deaths+=dailyDeaths;
+ return {dailyBirths,dailyDeaths}
+}
+const CAP_KEYS=["move","gather","eat","share","steal","birth","death",...SOCIAL_KEYS,"rpsDraw","rpsWin"];
+let captionState={},lastCaptionAt=0;
+function newCaption(){return {first:null,last:0,counts:Object.fromEntries(CAP_KEYS.map(k=>[k,0])),example:null,socialExample:null}}
+function resetCaptions(){captionState={A:newCaption(),B:newCaption()};lastCaptionAt=-1500;for(const k of ["A","B"]){$("captionDay"+k).textContent="DAY 000";$("captionMain"+k).textContent="초기 개체 "+initial+"명이 배치되었어요."; $("captionMain"+k).dataset.kind="";$("captionExample"+k).textContent=worldName(k)+" · "+WEATHERS[worldWeather(k)]+"에서 실험을 시작합니다."}}
+function collectCaption(k,w){let c=captionState[k];if(c.first===null)c.first=day;c.last=day;for(const key of CAP_KEYS)c.counts[key]+=w.daily[key]||0;let l=w.links.filter(l=>l.kind==="share"||l.kind==="steal").at(-1);if(l&&l.amount>0)c.example=l;let social=w.socialEvents.at(-1);if(social)c.socialExample=social}
+function subtitleContent(c){let v=c.counts,main="",kind="",example="";
+ if(v.birth||v.death){let changes=[];if(v.birth)changes.push("새 개체 "+v.birth+"명이 "+(v.death?"태어났고":"태어났어요."));if(v.death)changes.push("개체 "+v.death+"명이 에너지 고갈로 사망했어요.");main=changes.join(" ");kind=v.birth?"birth":"death";}
+ else if(SOCIAL_KEYS.some(k=>v[k]>0)){let parts=SOCIAL_KEYS.filter(k=>v[k]>0).map(k=>k==="rps"?"가위바위보 "+v[k]+"회 (승부 "+v.rpsWin+"·무승부 "+v.rpsDraw+")":SOCIAL[k].name+" "+v[k]+"회");main=parts.join(" · ")+" 진행했어요.";kind="social";}
+ else if(v.share||v.steal){if(v.share&&v.steal)main="식량을 "+v.share+"회 나누고 "+v.steal+"회 빼앗았어요.";else if(v.share)main="이웃에게 식량을 "+v.share+"회 나누어 주었어요.";else main="개체들이 이웃의 식량을 "+v.steal+"회 빼앗았어요.";kind=v.steal>v.share?"steal":"share";}
+ else if(v.move||v.gather||v.eat){let parts=[];if(v.move)parts.push("이동 "+v.move+"회");if(v.gather)parts.push("채집 "+v.gather+"회");if(v.eat)parts.push("섭취 "+v.eat+"회");main=parts.join(" · ")+" — 생존을 위한 활동이 일어났어요.";}
+ else main="이 구간에 이동·채집·공유 등 기록된 행동이 없어요.";
+ if(c.socialExample){example="예: "+c.socialExample.summary} else if(c.example){let l=c.example;example=l.kind==="share"?"예: #"+l.actor+" → #"+l.target+"에게 식량 "+l.amount+"개를 건넸어요.":"예: #"+l.actor+"가 #"+l.target+"의 식량 "+l.amount+"개를 가져갔어요."}
+ else{let parts=[];if(v.move)parts.push("이동 "+v.move+"회");if(v.gather)parts.push("채집 "+v.gather+"회");if(v.eat)parts.push("섭취 "+v.eat+"회");if(v.share)parts.push("공유 "+v.share+"회");if(v.steal)parts.push("탈취 "+v.steal+"회");example=parts.join(" · ")||"해당 구간의 실제 사건 기록입니다."}
+ return {main,kind,example}
+}
+function publishCaptions(force=false){let now=performance.now();if(!force&&now-lastCaptionAt<1500)return;for(const k of ["A","B"]){let c=captionState[k];if(c.first===null)continue;let data=subtitleContent(c);$("captionDay"+k).textContent=c.first===c.last?"DAY "+String(c.last).padStart(3,"0"):"DAY "+String(c.first).padStart(3,"0")+"–"+String(c.last).padStart(3,"0");$("captionMain"+k).textContent=data.main;$("captionMain"+k).dataset.kind=data.kind;$("captionExample"+k).textContent=data.example;captionState[k]=newCaption()}lastCaptionAt=now}
+function step(n=1,doRender=true){
+ if(mission&&(mission.pending||mission.phase==="complete")){if(mission.pending)openCrisis();return}
+ for(let i=0;i<n;i++){
+  if(mission&&day===0){mission.startRules=copy(rules);mission.startPreset=preset;buildingMode=false;mission.playerFacility=copy(A.facility)}
+  day++;
+  for(const [k,w,rs,env] of [["A",A,rules,weather],["B",B,rulesB,weatherB]]){let ev=tickWorld(w,rs,day,env);collectCaption(k,w);if(ev.dailyBirths||ev.dailyDeaths)log(k+": 출생 "+ev.dailyBirths+"명 · 사망 "+ev.dailyDeaths+"명");else if(w.socialEvents.length)log(k+": "+w.socialEvents.at(-1).summary);else if(w.daily.share||w.daily.steal)log(k+": 공유 "+w.daily.share+"회 · 탈취 "+w.daily.steal+"회")}
+  pushHistory();
+  if(mission){closeSceneAt(day);let c=CRISES.find(x=>x.day===day);if(c){crisisShock(c);break}if(day>=MISSION_LIMIT){finishMission();break}}
+  if(!A.agents.length&&!B.agents.length&&!mission){stop();log("두 세계의 모든 개체가 사라졌습니다.");break}
+ }
+ if(doRender){animStart=performance.now();animDuration=running?Math.min(1000,Math.max(80,Number($("speed").value)-15)):650;publishCaptions(!running||n>1);renderAll();animateWorlds()}
+}
+function stop(){clearTimeout(autoTimer);autoTimer=null;running=false;clearInterval(timer);timer=null;if(day&&captionState.A)publishCaptions(true);if($("play"))$("play").textContent="▶ 실행"}
+function start(){if(running)return;if(mission&&(mission.pending||mission.phase==="complete")){if(mission.pending)openCrisis();return}if(!mission&&!A.agents.length&&!B.agents.length){toast("두 세계가 멸종했습니다. 처음부터 시작하세요.");return}running=true;$("play").textContent="Ⅱ 일시정지";timer=setInterval(()=>step(),Number($("speed").value));step()}
+function toggle(){if(running){stop();renderAll()}else start()}
+function facilityEffectText(f,amount){return f.kind==="farm"?"식량 재생 "+amount.toFixed(1):f.kind==="clinic"?"에너지 회복 "+amount.toFixed(1):"식량 재분배 "+Math.round(amount)+"개"}
+function updatePlayerFacility(kind,x,y){
+ if(!mission||day!==0||running||!FACILITIES[kind])return;
+ mission.playerFacility=newFacility(kind,x,y);A.facility=copy(mission.playerFacility);buildingMode=false;change("시설 건설: "+facilityLabel(A.facility),"A");renderAll()
+}
+function renderFacilities(){
+ const active=Boolean(mission);$("matchHud").hidden=!active;
+ for(const k of ["A","B"])$("facilityPanel"+k).hidden=!active;
+ if(!active){$("stageA").classList.remove("building");$("buildModeNote").hidden=true;return}
+ const a=duelScore(mission.type,metrics(A)),b=duelScore(mission.type,metrics(B)),delta=Math.round((a-b)*10)/10;
+ $("mapScoreA").textContent=a.toFixed(1);$("mapScoreB").textContent=b.toFixed(1);
+ $("mapRound").textContent=mission.phase==="complete"?"FINAL":day===0?"개척 준비":day<12?"ROUND 1":day<28?"ROUND 2":day<44?"ROUND 3":"ROUND 4";
+ $("mapLead").textContent=delta===0?"동점":(delta>0?"나 ":"AI ")+Math.abs(delta).toFixed(1)+"점 우세";
+ const editable=day===0&&!running;
+ $("buildPicker").hidden=!editable;$("facilityPlace").hidden=!editable;
+ for(const k of ["A","B"]){
+  const w=k==="A"?A:B,f=w.facility;if(!f)continue;
+  const info=FACILITIES[f.kind];$("facilityTitle"+k).textContent=info.symbol+" "+info.name;
+  $("facilityLevel"+k).textContent="LV."+f.level+(editable&&k==="A"?" · 무료 1개":"");
+  $("facilityDesc"+k).textContent=info.description+(f.level===2?" LV.2: 8칸·효과량 1.5배.":"");
+  $("facilityStats"+k).textContent=day===0?"좌표 "+(f.x+1)+", "+(f.y+1)+" · 범위 "+facilityRadius(f)+"칸":"오늘 "+facilityEffectText(f,f.daily)+" · 누적 "+facilityEffectText(f,f.total)+(f.kind==="farm"?"":" · 수혜 "+f.served+"명");
+ }
+ if(A.facility){
+  for(const [id,kind] of [["buildFarm","farm"],["buildClinic","clinic"],["buildDepot","depot"]]){const button=$(id);button.classList.toggle("active",A.facility.kind===kind);button.setAttribute("aria-pressed",String(A.facility.kind===kind))}
+  const site=$("facilitySite"),val=A.facility.x+","+A.facility.y;
+  const options=mission.buildSites.map(p=>({value:p.x+","+p.y,label:p.name+" ("+(p.x+1)+", "+(p.y+1)+")"}));
+  if(!options.some(p=>p.value===val))options.push({value:val,label:"직접 선택한 위치 ("+(A.facility.x+1)+", "+(A.facility.y+1)+")"});
+  const html=options.map(p=>'<option value="'+p.value+'">'+p.label+'</option>').join("");
+  if(site.dataset.options!==html){site.innerHTML=html;site.dataset.options=html}site.value=val;
+  $("placeFacility").classList.toggle("active",buildingMode);$("placeFacility").textContent=buildingMode?"위치 선택 취소":"지도에서 위치 선택";
+  $("stageA").classList.toggle("building",buildingMode);$("buildModeNote").hidden=!buildingMode;$("buildModeNote").textContent=FACILITIES[A.facility.kind].name+" 위치를 지도에서 터치하세요";
+ }
+}
+function handleWorldClick(e){
+ if(mission&&buildingMode&&day===0){const r=$("world").getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*W/r.width),y=Math.floor((e.clientY-r.top)*H/r.height);updatePlayerFacility(A.facility.kind,x,y);toast(facilityLabel(A.facility)+" 배치 완료!");return}
+ pickAgent($("world"),A,"A",e)
+}
+function initFacilities(){
+ for(const [id,kind] of [["buildFarm","farm"],["buildClinic","clinic"],["buildDepot","depot"]])$(id).onclick=()=>{if(A.facility)updatePlayerFacility(kind,A.facility.x,A.facility.y)};
+ $("placeFacility").onclick=()=>{if(!mission||day!==0)return;buildingMode=!buildingMode;renderFacilities();if(buildingMode)$("stageA").scrollIntoView({behavior:"smooth",block:"center"})};
+ $("facilitySite").onchange=()=>{if(A.facility){let [x,y]=$("facilitySite").value.split(",").map(Number);if(Number.isFinite(x)&&Number.isFinite(y))updatePlayerFacility(A.facility.kind,x,y)}}
+}
+function renderSetupStart(){
+ $("setupStartbar").hidden=!compare;
+ let b=$("setupStart"),h=$("setupStartHint");
+ b.disabled=Boolean(mission&&mission.phase==="complete");
+ if(mission){
+  if(mission.phase==="complete"){b.textContent="대결 종료";h.innerHTML="<strong>60일 대결이 끝났습니다.</strong>상단의 다시 대결 버튼으로 새로 시작하세요."}
+  else if(mission.pending){b.textContent="위기 정책 선택";h.innerHTML="<strong>위기가 발생했어요.</strong>정책을 선택한 뒤 실행을 이어가세요."}
+  else if(running){b.textContent="일시정지";h.innerHTML="<strong>두 사회가 실시간으로 성장 중입니다.</strong>AI와 내 사회의 변화를 관찰하세요."}
+  else if(day===0){b.textContent="시뮬레이션 시작";h.innerHTML="<strong>규칙 설정을 마쳤나요?</strong>나와 AI의 60일 대결을 시작합니다."}
+  else{b.textContent="시뮬레이션 이어서 실행";h.innerHTML="<strong>대결이 일시정지됐어요.</strong>현재 날짜부터 이어서 진행합니다."}
+ }else{
+  b.textContent=day===0?"시뮬레이션 시작":"새 시뮬레이션 시작";
+  h.innerHTML="<strong>규칙 설정을 마쳤나요?</strong>현재 A/B 설정을 유지하고 같은 초기 배치에서 함께 출발합니다."
+ }
+}
+function startFromEditor(){
+ if(mission&&mission.phase==="complete")return;
+ if(mission&&mission.pending){openCrisis();return}
+ if(mission&&running){stop();renderAll();return}
+ for(const k of ["A","B"])$("worldDetails"+k).open=false;
+ if(!mission)resetWorlds();
+ start();
+ $("mapPanel").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+}
+function renderWeather(){const names={normal:"평상시 · 식량 자연 재생",drought:"가뭄 · 식량 재생 감소",fertile:"풍요 · 식량 재생 증가"};$("weatherText").textContent=names[weather];$("mapWeather").textContent=({normal:"평상시",drought:"가뭄",fertile:"풍요"})[weather];["normal","drought","fertile"].forEach(k=>$(k).classList.toggle("active",weather===k))}
+function terrain(w,canvas){
+ const weather=worldWeather(w===B?"B":"A");const cache=terrainCache.get(w);
+ if(cache&&cache.version===w.visualVersion&&cache.weather===weather)return cache.buffer;
+ const buffer=document.createElement("canvas");buffer.width=canvas.width;buffer.height=canvas.height;
+ const c=buffer.getContext("2d"),sx=canvas.width/W,sy=canvas.height/H;
+ c.fillStyle="#09120f";c.fillRect(0,0,buffer.width,buffer.height);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const f=w.food[idx(x,y)],v=clamp(f/19,0,1);
+  const palette=weather==="drought"?[35+100*v,23+70*v,18+37*v]:weather==="fertile"?[11+70*v,34+146*v,23+70*v]:[12+67*v,26+125*v,23+62*v];
+  c.fillStyle="rgb("+palette.map(Math.round).join(",")+")";
+  c.fillRect(x*sx+.35,y*sy+.35,sx-.7,sy-.7);
+  if(v>.35){c.fillStyle=weather==="drought"?(v>.68?"#ffc68666":"#ffc68628"):(v>.68?"#bce99670":"#bce99630");c.fillRect(x*sx+sx*.46,y*sy+sy*.44,2.2,2.2)}
+ }
+ if(weather==="drought"){c.fillStyle="#7f401315";c.fillRect(0,0,buffer.width,buffer.height)}
+ else if(weather==="fertile"){c.fillStyle="#6ed8480a";c.fillRect(0,0,buffer.width,buffer.height)}
+ terrainCache.set(w,{version:w.visualVersion,weather,buffer});return buffer
+}
+function drawWorld(w,canvas,kind,now=performance.now()){
+ const c=canvas.getContext("2d"),ww=canvas.width,hh=canvas.height,sx=ww/W,sy=hh/H;
+ const progress=animStart?clamp((now-animStart)/animDuration,0,1):1,p=progress*progress*(3-2*progress);
+ const relative=canvas.getBoundingClientRect().width||ww;
+ const scale=clamp(ww/Math.max(240,relative),1,2.65);
+ c.clearRect(0,0,ww,hh);c.drawImage(terrain(w,canvas),0,0);
+ const ring=(x,y,r,color,opacity=1,width=1.7)=>{c.globalAlpha=opacity;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.strokeStyle=color;c.lineWidth=width;c.stroke();c.globalAlpha=1};
+ const point=(x,y)=>({x:(x+.5)*sx,y:(y+.5)*sy});
+ if(w.facility){
+  const f=w.facility,r=facilityRadius(f),color=FACILITIES[f.kind].color,left=Math.max(0,f.x-r)*sx,top=Math.max(0,f.y-r)*sy,right=Math.min(W,f.x+r+1)*sx,bottom=Math.min(H,f.y+r+1)*sy;
+  c.fillStyle=color;c.globalAlpha=.12;c.fillRect(left,top,right-left,bottom-top);c.globalAlpha=1;c.strokeStyle=color;c.lineWidth=2.2*scale;c.setLineDash([5*scale,4*scale]);c.strokeRect(left+.7,top+.7,right-left-1.4,bottom-top-1.4);c.setLineDash([]);
+ }
+ // Links show only the sharing and theft actions actually performed in this tick.
+ for(const l of w.links){
+  const from=point(l.ax,l.ay),to=point(l.bx,l.by),color=SOCIAL[l.kind]?.color||(l.kind==="share"?"#a5ffd3":"#ff897e");
+  c.strokeStyle=color;c.globalAlpha=.56;c.lineWidth=1.8*scale;
+  c.beginPath();c.moveTo(from.x,from.y);c.lineTo(to.x,to.y);c.stroke();c.globalAlpha=1;
+  const t=l.kind==="steal"?1-progress:progress;
+  const px=from.x+(to.x-from.x)*t,py=from.y+(to.y-from.y)*t;
+  c.fillStyle=color;c.beginPath();c.arc(px,py,3.1*scale,0,Math.PI*2);c.fill();
+ }
+ // Movement is interpolated between the previous and current grid cells; there is no fake displacement.
+ for(const a of w.agents){
+  const jx=(rand(a.id,0,99)-.5)*sx*.45,jy=(rand(a.id,0,100)-.5)*sy*.45;
+  const ox=(a.oldX??a.x),oy=(a.oldY??a.y),moving=ox!==a.x||oy!==a.y;
+  const x=(ox+(a.x-ox)*p+.5)*sx+jx,y=(oy+(a.y-oy)*p+.5)*sy+jy;
+  a.px=x;a.py=y;
+  const size=(4.2+Math.min(1.6,a.stock/20))*scale,col=a.energy<35?"#fa9b95":colors[a.group];
+  if(moving&&trailOn){c.lineWidth=2.6*scale;c.strokeStyle=col;c.globalAlpha=.48;c.beginPath();c.moveTo((ox+.5)*sx+jx,(oy+.5)*sy+jy);c.lineTo(x,y);c.stroke();c.globalAlpha=1}
+  if(a.activity==="gather"||a.activity==="eat"){const r=size+2+(progress%1)*5;ring(x,y,r,a.activity==="gather"?"#ffdb83":"#ffb365",.78-.25*progress,1.8)}
+  if(a.activity==="share")ring(x,y,size+3,"#a5ffd3",.7,1.4);
+  if(a.activity==="steal")ring(x,y,size+3,"#ff897e",.8,1.6);
+  if(a.socialKind&&SOCIAL[a.socialKind])ring(x,y,size+4+(1-progress)*3,SOCIAL[a.socialKind].color,.95,2.3);
+  // Each individual has a distinct bright head and body, visible even in the mobile map.
+  c.fillStyle=col;c.globalAlpha=.18;c.beginPath();c.arc(x,y,size+3.3*scale,0,Math.PI*2);c.fill();c.globalAlpha=1;
+  c.fillStyle=col;c.strokeStyle="#07110b";c.lineWidth=1.05*scale;
+  c.beginPath();c.roundRect(x-size*.61,y-size*.04,size*1.22,size*1.12,size*.35);c.fill();c.stroke();
+  c.beginPath();c.arc(x,y-size*.57,size*.67,0,Math.PI*2);c.fill();c.stroke();
+  c.fillStyle="#f8fff2";c.globalAlpha=.65;c.beginPath();c.arc(x-size*.18,y-size*.75,size*.16,0,Math.PI*2);c.fill();c.globalAlpha=1;
+  if(selected&&selected.world===kind&&selected.id===a.id){ring(x,y,size+7*scale,"#ffffff",1,2);c.font="bold 13px system-ui";c.fillStyle="#f0fff4";c.fillText("#"+a.id,x+size+8,y-7)}
+ }
+ // Birth and death are explicit markers for real recorded events.
+ for(const ev of w.events){
+  const {x,y}=point(ev.x,ev.y),isBirth=ev.kind==="birth",color=isBirth?"#d6b4ff":"#ff9b93";
+  ring(x,y,9+12*progress,color,1-.6*progress,2.3*scale);ring(x,y,6+5*progress,color,.85,1.4);
+  c.strokeStyle=color;c.lineWidth=2.6*scale;c.beginPath();
+  if(isBirth){c.moveTo(x-4,y);c.lineTo(x+4,y);c.moveTo(x,y-4);c.lineTo(x,y+4)}
+  else{c.moveTo(x-4,y-4);c.lineTo(x+4,y+4);c.moveTo(x+4,y-4);c.lineTo(x-4,y+4)}c.stroke()
+ }
+ if(w.facility){
+  const f=w.facility,color=FACILITIES[f.kind].color,{x,y}=point(f.x,f.y),r=10.5*scale;
+  c.fillStyle="#091610";c.strokeStyle=color;c.lineWidth=2.2*scale;c.beginPath();c.roundRect(x-r,y-r,2*r,2*r,r*.28);c.fill();c.stroke();
+  c.fillStyle=color;c.font="bold "+(14*scale)+"px system-ui";c.textAlign="center";c.textBaseline="middle";c.fillText(f.kind==="farm"?"F":f.kind==="clinic"?"+":"W",x,y);c.textAlign="left";c.textBaseline="alphabetic";
+  if(f.daily>0)ring(x,y,r+5*scale+progress*10*scale,color,1-.7*progress,2*scale);
+  if(f.level===2){c.fillStyle=color;c.beginPath();c.arc(x+r*.83,y-r*.83,4.2*scale,0,Math.PI*2);c.fill()}
+ }
+ if(!w.agents.length){c.fillStyle="#05100ab0";c.fillRect(0,0,ww,hh);c.fillStyle="#e7f0ea";c.font="bold 25px system-ui";c.textAlign="center";c.fillText("모든 개체가 사라졌습니다",ww/2,hh/2);c.textAlign="left"}
+}
+function animateWorlds(){
+ if(animHandle!==null)return;
+ const frame=now=>{
+  animHandle=null;
+  if(now-lastAnimFrame>=25){drawWorld(A,$("world"),"A",now);if(compare)drawWorld(B,$("baseline"),"B",now);lastAnimFrame=now}
+  if(running||(animStart&&now-animStart<animDuration+45))animHandle=requestAnimationFrame(frame)
+ };animHandle=requestAnimationFrame(frame)
+}
+function renderActivities(w,kind){
+ const daily=w.daily||{},el=$("activity"+kind),n=(k)=>daily[k]||0,items=[["move","이동",n("move")],["gather","채집",n("gather")],["eat","섭취",n("eat")],["share","공유",n("share")],["steal","탈취",n("steal")],["birth","출생",n("birth")],["death","사망",n("death")]];
+ if(mission?.quick){items.splice(0,items.length,["share","공유",n("share")],["steal","탈취",n("steal")],["trade","거래",n("trade")])}else{for(const k of SOCIAL_KEYS){if(n(k)>0||worldRules(kind).some(r=>r.a===k))items.push([k,SOCIAL[k].name,n(k)])}if(n("rps")>0||worldRules(kind).some(r=>r.a==="rps"))items.push(["rpsDraw","무승부",n("rpsDraw")])};
+ el.innerHTML=items.map(([k,label,value])=>'<div class="activity-cell '+k+'"><span>'+label+'</span><strong>'+value+'</strong></div>').join("");
+ $("status"+kind).textContent=day?"DAY "+String(day).padStart(3,"0")+" · 실제 행동":"초기 배치"
+}
+function pickAgent(canvas,w,kind,e){let rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)*canvas.width/rect.width,y=(e.clientY-rect.top)*canvas.height/rect.height;let a=w.agents.slice().sort((a,b)=>Math.hypot(a.px-x,a.py-y)-Math.hypot(b.px-x,b.py-y))[0];if(a&&Math.hypot(a.px-x,a.py-y)<29){selected={world:kind,id:a.id};renderAll()}}
+function randomAgent(){if(!A.agents.length){toast("관찰할 A 개체가 없습니다.");return}let a=A.agents[Math.floor(Math.random()*A.agents.length)];selected={world:"A",id:a.id};renderAll()}
+function renderDetail(){let d=$("detail");if(!selected){d.innerHTML="<p>지도에서 개체를 선택해 보세요. 개체의 성향, 에너지, 주변 관계, 마지막 행동과 그 이유를 확인할 수 있습니다.</p>";return}let w=selected.world==="A"?A:B,a=w.agents.find(a=>a.id===selected.id);if(!a){d.innerHTML="<h4>개체 #"+selected.id+"</h4><p>선택했던 개체는 현재 세계에 없습니다.</p>";return}let vals=Object.values(a.trust),t=vals.filter(n=>n>=2).length,b=vals.filter(n=>n<=-2).length;d.innerHTML='<h4>'+selected.world+' · 개체 #'+a.id+'</h4><p>나이 '+a.age+'일 · '+["초록","파랑","황금"][a.group]+' 집단</p><div class="traits"><div class="trait">에너지<strong>'+a.energy.toFixed(0)+'</strong></div><div class="trait">보유 식량<strong>'+a.stock+'</strong></div><div class="trait">협력 성향<strong>'+a.coop+'</strong></div><div class="trait">신뢰 / 불신 관계<strong>'+t+' / '+b+'</strong></div></div><p class="action-line">'+a.last+'</p><p>적용 규칙: '+a.reason+'</p>'+(a.lastInteraction?'<p class="social-inspect"><b>최근 상호작용</b> '+a.lastInteraction+'</p>':'')+(a.rpsStats?'<p class="social-inspect"><b>가위바위보 전적</b> '+a.rpsStats.win+'승 '+a.rpsStats.draw+'무 '+a.rpsStats.loss+'패 · 식량 순변화 '+signed(a.rpsStats.food)+'개</p>':'')}
+function renderChart(){let cv=$("chart"),r=cv.getBoundingClientRect();if(!r.width)return;let dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);let c=cv.getContext("2d");c.scale(dpr,dpr);let w=r.width,h=r.height,p={l:40,r:13,t:12,b:27},k=$("chartMetric").value,arr=A.metrics,other=B.metrics,last=Math.max(1,arr[arr.length-1].day-arr[0].day),start=arr[0].day,all=compare?arr.concat(other):arr,high=k==="gini"?1:k==="energy"?100:Math.max(k==="pop"?10:1,...all.map(x=>x[k]));if(k==="pop")high=Math.ceil(high/20)*20;else if(["shares","interactions","rps"].includes(k))high=Math.ceil(high/10)*10||10;
+ c.font="11px ui-monospace,monospace";c.textAlign="right";c.textBaseline="middle";
+ for(let j=0;j<=4;j++){let v=high*j/4,y=h-p.b-(h-p.t-p.b)*j/4;c.strokeStyle="#284139";c.beginPath();c.moveTo(p.l,y);c.lineTo(w-p.r,y);c.stroke();c.fillStyle="#a0b4aa";c.fillText(k==="gini"?v.toFixed(2):Math.round(v),p.l-6,y)}
+ c.textAlign="center";c.textBaseline="top";for(let j=0;j<=4;j++){let x=p.l+(w-p.l-p.r)*j/4;c.fillText("D"+Math.round(start+last*j/4),x,h-p.b+7)}
+ function line(s,col){c.beginPath();s.forEach((m,i)=>{let x=p.l+(m.day-start)/last*(w-p.l-p.r),y=h-p.b-m[k]/high*(h-p.t-p.b);if(i===0)c.moveTo(x,y);else c.lineTo(x,y)});c.strokeStyle=col;c.lineWidth=2.3;c.stroke();if(s.length===1){c.fillStyle=col;c.beginPath();c.arc(p.l,h-p.b-s[0][k]/high*(h-p.t-p.b),3,0,Math.PI*2);c.fill()}}
+ line(arr,"#99f5bc");if(compare)line(other,"#80bafc")
+}
+function signed(n,dec=0){return (n>0?"+":"")+n.toFixed(dec)}
+function reportText(){let a=metrics(A),b=metrics(B),pd=a.pop-b.pop,sd=a.shares-b.shares,gd=a.gini-b.gini;let p=day===0?"두 세계는 동일한 초기 배치로 시작합니다. 실행한 뒤 결과를 비교하세요.":"DAY "+day+" 기준, A와 B의 생존 개체 수는 "+(pd===0?"동일하고":("A가 "+Math.abs(pd)+"명 "+(pd>0?"많고":"적고")))+", 공유 횟수 차이는 "+signed(sd)+"회입니다. 보유 식량 지니계수 차이(A−B)는 "+signed(gd,3)+"입니다. "+(changes.length?"중간 규칙·환경 변경이 "+changes.length+"건 있어 그 영향을 함께 고려해야 합니다. ":"")+(weather!==weatherB?"두 세계의 환경이 달라 규칙과 환경의 효과를 분리할 수 없습니다. ":"")+"이 결과는 설정한 시드·규칙·환경에서 나온 모형 결과이며, 일반적인 인과관계를 뜻하지 않습니다.";return p}
+function renderReport(){let a=metrics(A),b=metrics(B);$("compareStats").innerHTML='<div class="result"><span class="subtle">A · '+worldName("A")+' / '+WEATHERS[weather]+'</span><strong style="color:var(--mint)">'+a.pop+'명</strong><div class="subtle">공유 '+a.shares+' · 탈취 '+a.steals+' · 지니 '+a.gini.toFixed(2)+'</div><div class="subtle">출생 '+a.births+' · 사망 '+a.deaths+'</div><div class="subtle">상호작용 '+a.interactions+'회 · 가위바위보 '+a.rps+'회</div></div><div class="result"><span class="subtle">B · '+worldName("B")+' / '+WEATHERS[weatherB]+'</span><strong style="color:var(--blue)">'+b.pop+'명</strong><div class="subtle">공유 '+b.shares+' · 탈취 '+b.steals+' · 지니 '+b.gini.toFixed(2)+'</div><div class="subtle">출생 '+b.births+' · 사망 '+b.deaths+'</div><div class="subtle">상호작용 '+b.interactions+'회 · 가위바위보 '+b.rps+'회</div></div>';$("report").textContent=reportText()}
+function renderAll(){let a=metrics(A);$("population").textContent=a.pop;$("popDelta").textContent="초기 대비 "+signed(a.pop-initial)+"명";$("energy").textContent=a.energy.toFixed(0);$("shares").textContent=a.shares;$("gini").textContent=a.gini.toFixed(2);$("day").textContent="DAY "+String(day).padStart(3,"0");$("runStatus").textContent=running?"실행 중":"정지됨";$("statusDot").style.background=running?"var(--mint)":"var(--amber)";drawWorld(A,$("world"),"A");renderActivities(A,"A");if(compare){drawWorld(B,$("baseline"),"B");renderActivities(B,"B");renderReport()}renderChart();renderDetail();renderMission();renderFacilities();renderSetupStart();$("log").innerHTML=logs.slice(0,8).map(l=>'<div class="log-row"><time>DAY '+String(l.day).padStart(3,"0")+'</time><span>'+l.msg+'</span></div>').join("")}
+function renderPresets(){$("presets").innerHTML="";Object.entries(PRESETS).forEach(([id,p])=>{let b=document.createElement("button");b.className="preset"+(preset===id?" active":"");b.innerHTML=p.name+"<span>"+p.desc+"</span>";b.onclick=()=>{rules=copy(p.rules);preset=id;change(p.name+" 규칙 적용");renderRules();renderAll();toast(p.name+" 규칙을 적용했습니다.")};$("presets").append(b)})}
+function renderRules(){renderWorldControls();renderPresets();$("ruleCount").textContent=rules.length+" RULES";let list=$("ruleList");list.innerHTML="";rules.forEach((r,i)=>{let el=document.createElement("div");el.className="rule";el.innerHTML='<div><div class="rule-priority">우선순위 '+(i+1)+'</div><div class="if">IF</div><div class="rule-text">'+CONDITIONS[r.c]+'</div><div class="then">THEN</div><div class="rule-text">'+ACTIONS[r.a]+'</div></div>';let group=document.createElement("div");group.className="rbuttons";[["위로","위로",()=>{[rules[i-1],rules[i]]=[rules[i],rules[i-1]]},i===0],["아래로","아래로",()=>{[rules[i+1],rules[i]]=[rules[i],rules[i+1]]},i===rules.length-1],["삭제","삭제",()=>rules.splice(i,1),false]].forEach(([label,desc,action,disabled])=>{let b=document.createElement("button");b.textContent=label;b.title=desc;b.setAttribute("aria-label",(i+1)+"번째 규칙 "+desc);b.disabled=disabled;b.onclick=()=>{action();preset=null;change("행동 규칙 "+(i+1)+"번째 "+desc);renderRules();renderAll()};group.append(b)});el.append(group);list.append(el)});if(!rules.length)list.innerHTML='<p class="subtle">규칙이 없습니다. 개체는 기본 탐색 행동만 실행합니다.</p>'}
+function renderWorldControls(){
+ for(const k of ["A","B"]){
+  let rs=worldRules(k),p=worldPreset(k),sel=$("worldPreset"+k);
+  if(!sel.options.length){for(const [key,val] of Object.entries(PRESETS))sel.add(new Option(val.name,key));sel.add(new Option("사용자 정의","custom"))}
+  sel.value=p||"custom";$("worldWeather"+k).value=worldWeather(k);
+  $("worldName"+k).textContent=worldName(k)+" · "+WEATHERS[worldWeather(k)];
+  $("worldRuleSummary"+k).textContent="규칙 직접 편집 ("+rs.length+"개)";
+  let list=$("worldRuleList"+k);list.innerHTML="";
+  rs.forEach((r,i)=>{
+   let el=document.createElement("div");el.className="rule";
+   el.innerHTML='<div><div class="rule-priority">우선순위 '+(i+1)+'</div><div class="if">IF</div><div class="rule-text">'+CONDITIONS[r.c]+'</div><div class="then">THEN</div><div class="rule-text">'+ACTIONS[r.a]+'</div></div>';
+   let group=document.createElement("div");group.className="rbuttons";
+   [["위로","위로",()=>{[rs[i-1],rs[i]]=[rs[i],rs[i-1]]},i===0],["아래로","아래로",()=>{[rs[i+1],rs[i]]=[rs[i],rs[i+1]]},i===rs.length-1],["삭제","삭제",()=>rs.splice(i,1),false]].forEach(([label,desc,fn,disabled])=>{
+    let b=document.createElement("button");b.textContent=label;b.disabled=disabled;b.setAttribute("aria-label",k+" "+(i+1)+"번째 규칙 "+desc);b.onclick=()=>{fn();setWorldRules(k,rs,null);change("행동 규칙 "+(i+1)+"번째 "+desc,k);renderRules();renderAll()};group.append(b)
+   });el.append(group);list.append(el)
+  });if(!rs.length)list.innerHTML='<p class="subtle">규칙이 없습니다. 개체는 무작위 탐색을 합니다.</p>';
+ }
+}
+function explainAction(selectId,explainId){let select=$(selectId),explain=$(explainId),info=SOCIAL[select.value];explain.hidden=!info;explain.textContent=info?info.desc:""}
+function initWorldControls(){
+ for(const k of ["A","B"]){
+  for(const [key,label] of Object.entries(CONDITIONS))$("worldCond"+k).add(new Option(label,key));
+  for(const [key,label] of Object.entries(ACTIONS))$("worldAct"+k).add(new Option(label,key));
+  $("worldCond"+k).value="rich";$("worldAct"+k).value="share";$("worldAct"+k).onchange=()=>explainAction("worldAct"+k,"worldActionExplain"+k);
+  $("worldPreset"+k).onchange=()=>{let p=$("worldPreset"+k).value;if(p==="custom"){$("worldDetails"+k).open=true;setWorldRules(k,copy(worldRules(k)),null);change("사용자 정의 규칙 선택",k)}else{setWorldRules(k,copy(PRESETS[p].rules),p);change(PRESETS[p].name+" 규칙 적용",k)}$("worldError"+k).textContent="";renderRules();renderAll()};
+  $("worldWeather"+k).onchange=()=>setWeather(k,$("worldWeather"+k).value);
+  $("worldAdd"+k).onclick=()=>{let rs=worldRules(k),c=$("worldCond"+k).value,a=$("worldAct"+k).value,err=$("worldError"+k);if(rs.length>=15){err.textContent="최대 15개 규칙을 만들 수 있습니다.";return}if(rs.some(r=>r.c===c&&r.a===a)){err.textContent="이미 같은 규칙이 있습니다.";return}err.textContent="";let pos=rs.findIndex(r=>r.c==="always");rs.splice(pos===-1?rs.length:pos,0,R(c,a));setWorldRules(k,rs,null);change("규칙 추가: "+CONDITIONS[c]+" → "+ACTIONS[a],k);renderRules();renderAll()};
+  $("worldReset"+k).onclick=()=>{let p=k==="A"?"cooperation":"survival";setWorldRules(k,copy(PRESETS[p].rules),p);$("worldError"+k).textContent="";change(PRESETS[p].name+" 기본 규칙 복원",k);renderRules();renderAll()};
+ }
+}
+function setMode(value){
+ if(mission&&!value)return;
+ if(value&&!compare&&running)stop();
+ compare=value;document.querySelector(".layout").classList.toggle("compare-layout",value);$("worldContainer").classList.toggle("compare",value);$("baselineView").hidden=!value;$("localControlsA").hidden=!value;$("compareSetup").hidden=!value;$("comparePanel").hidden=!value;$("chartB").hidden=!value;$("singleMode").classList.toggle("active",!value);$("compareMode").classList.toggle("active",value);$("mapWeather").hidden=value;
+ if(value){$("compareSeed").value=seed;$("compareAmount").value=initial}if(!value&&selected?.world==="B")selected=null;renderWorldControls();renderAll();
+}
+function applyInitial(seedId,amountId){if(mission){toast("도전 모드의 초기 개체와 시드는 고정되어 있습니다.");return}let n=Math.floor(Number($(seedId).value));if(!Number.isFinite(n)||n<1||n>999999999){toast("시드는 1~999999999 사이 정수로 입력하세요.");return}seed=n;initial=Number($(amountId).value);$("seed").value=seed;$("amount").value=initial;$("compareSeed").value=seed;$("compareAmount").value=initial;resetWorlds();toast("각 세계의 설정은 유지하고 초기 배치를 적용했습니다.")}
+function exportReport(){const a=metrics(A),b=metrics(B),format=rs=>rs.map((r,i)=>(i+1)+". IF "+CONDITIONS[r.c]+" THEN "+ACTIONS[r.a]).join("\n"),rows=A.metrics.map((m,i)=>[m.day,m.pop,B.metrics[i].pop,m.energy.toFixed(2),B.metrics[i].energy.toFixed(2),m.gini.toFixed(3),B.metrics[i].gini.toFixed(3),m.shares,B.metrics[i].shares,m.interactions,B.metrics[i].interactions,m.rps,B.metrics[i].rps].join(",")).join("\n");const missionText=mission?"[60일 인간 vs AI 사회 육성 대결]\n목표: "+MISSIONS[mission.type].name+"\n채점 기준: "+scoringText(mission.type)+"\n현재 점수: 나 "+duelScore(mission.type,a).toFixed(1)+" / AI "+duelScore(mission.type,b).toFixed(1)+"\n남은 정책 포인트: 나 "+mission.credit+" / AI "+mission.aiCredit+" (각 9점)\nAI 초기 전략: "+mission.aiInitial.best.name+" + "+mission.aiFacilityPlan.best.name+" (시설 포함 12일 예상 "+mission.aiFacilityPlan.best.score.toFixed(1)+"점)\n내 초기 시설: "+facilityLabel(mission.playerFacility)+"\nAI 초기 시설: "+facilityLabel(mission.aiFacility)+"\n내 현재 시설: "+facilityLabel(A.facility)+" · 누적 "+facilityEffectText(A.facility,A.facility.total)+"\nAI 현재 시설: "+facilityLabel(B.facility)+" · 누적 "+facilityEffectText(B.facility,B.facility.total)+"\n[내 정책]\n"+mission.choices.map(c=>"DAY "+c.day+" "+c.c+" | "+c.name+" ("+c.cost+"점) | "+c.desc).join("\n")+"\n[AI 정책 및 예상 점수]\n"+mission.aiChoices.map(c=>"DAY "+c.day+" "+c.c+" | "+c.name+" ("+c.cost+"점) | "+(c.horizon||60)+"일 예상 "+c.forecast.toFixed(1)+"점 | "+c.desc+" | 후보: "+c.candidates.map(o=>o.name+" "+o.score.toFixed(1)+"점").join(", ")).join("\n")+"\n\n":"";const out="ALGO WORLD | 인공사회 실험 결과\n\n"+missionText+"시드: "+seed+"\n초기 개체: "+initial+"\n경과: "+day+"일\n\n[시작 시 A 규칙]\n"+format(history.A)+"\n초기 환경: "+WEATHERS[history.weatherA]+"\n\n[현재 A 규칙]\n"+format(rules)+"\n현재 환경: "+WEATHERS[weather]+"\n\n[시작 시 B 규칙]\n"+format(history.B)+"\n초기 환경: "+WEATHERS[history.weatherB]+"\n\n[현재 B 규칙]\n"+format(rulesB)+"\n현재 환경: "+WEATHERS[weatherB]+"\n\n[개입 이력]\n"+(changes.map(c=>"DAY "+c.day+" "+c.world+": "+c.msg+" | 환경: "+c.weather+" | 규칙: "+format(c.ruleSnapshot).replaceAll("\n","; ")).join("\n")||"없음")+"\n\n[결과]\n"+reportText()+"\n\nA 출생/사망/탈취: "+a.births+"/"+a.deaths+"/"+a.steals+"\nB 출생/사망/탈취: "+b.births+"/"+b.deaths+"/"+b.steals+"\n\n[새 상호작용 통계]\n"+SOCIAL_KEYS.map(k=>SOCIAL[k].name+": A "+A.social[k]+"회, B "+B.social[k]+"회").join("\n")+"\n가위바위보 A 무승부 "+a.rpsDraws+"회 / B 무승부 "+b.rpsDraws+"회\n\n[시계열 데이터 CSV · 최근 최대 1500일]\n일,A생존,B생존,A에너지,B에너지,A지니,B지니,A공유,B공유,A상호작용,B상호작용,A가위바위보,B가위바위보\n"+rows+"\n\n가상 계산 모델이며 실제 사회에 관한 예측이 아닙니다.";let url=URL.createObjectURL(new Blob(["\uFEFF"+out],{type:"text/plain;charset=utf-8"})),el=document.createElement("a");el.href=url;el.download="ALGO_WORLD_실험보고서_DAY"+day+".txt";el.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("실험 보고서를 저장했습니다.")}
+function init(){
+ for(const [key,label] of Object.entries(CONDITIONS))$("cond").add(new Option(label,key));for(const [key,label] of Object.entries(ACTIONS))$("act").add(new Option(label,key));$("cond").value="rich";$("act").value="share";$("act").onchange=()=>explainAction("act","actionExplain");
+ $("addRule").onclick=()=>{let c=$("cond").value,a=$("act").value;if(rules.length>=15){$("ruleError").textContent="최대 15개 규칙을 만들 수 있습니다.";return}if(rules.some(r=>r.c===c&&r.a===a)){$("ruleError").textContent="이미 같은 규칙이 있습니다.";return}$("ruleError").textContent="";let pos=rules.findIndex(r=>r.c==="always");rules.splice(pos===-1?rules.length:pos,0,R(c,a));preset=null;change("규칙 추가: "+CONDITIONS[c]+" → "+ACTIONS[a]);renderRules();renderAll();toast("새 규칙을 추가했습니다.")};
+ $("resetRules").onclick=()=>{rules=copy(PRESETS.cooperation.rules);preset="cooperation";$("ruleError").textContent="";change("협력 사회 기본 규칙으로 복원");renderRules();renderAll()};$("editJump").onclick=()=>$("editor").scrollIntoView({behavior:"smooth",block:"start"});$("play").onclick=toggle;$("step").onclick=()=>{stop();step()};$("jump").onclick=()=>{stop();step(30)};$("reset").onclick=()=>{if(mission){restartMission();return}resetWorlds();toast("동일 초기 조건으로 다시 시작합니다.")};$("speed").onchange=()=>{if(running){stop();start()}};$("applySeed").onclick=()=>applyInitial("seed","amount");$("compareApplySeed").onclick=()=>applyInitial("compareSeed","compareAmount");["drought","normal","fertile"].forEach(k=>$(k).onclick=()=>{if(weather!==k)setWeather("A",k)});$("singleMode").onclick=()=>setMode(false);$("compareMode").onclick=()=>setMode(true);$("world").onclick=handleWorldClick;$("baseline").onclick=e=>pickAgent($("baseline"),B,"B",e);$("randomAgent").onclick=randomAgent;$("chartMetric").onchange=renderChart;$("export").onclick=exportReport;$("helpBtn").onclick=()=>{if(!mission?.quick){stop();renderAll()}$("help").showModal()};$("closeHelp").onclick=()=>$("help").close();window.addEventListener("resize",()=>requestAnimationFrame(renderChart));$("trailToggle").onchange=()=>{trailOn=$("trailToggle").checked;drawWorld(A,$("world"),"A");if(compare)drawWorld(B,$("baseline"),"B")};
+ initWorldControls();initMission();initFacilities();$("setupStart").onclick=startFromEditor;$("sidebarStart").onclick=startFromEditor;renderRules();resetWorlds();
+ $("quickStart").onclick=()=>quickStart();$("goHome").onclick=goHome;$("advancedToggle").onclick=()=>{const show=$("advancedMenu").hidden;$("advancedMenu").hidden=!show;$("advancedToggle").setAttribute("aria-expanded",String(show))};
+ $("labSingle").onclick=()=>enterLab("single");$("labCompare").onclick=()=>enterLab("compare");$("labDuel").onclick=()=>enterLab("duel");
+ for(const b of $("quickStrategy").querySelectorAll("[data-strategy]"))b.onclick=()=>quickStart(b.dataset.strategy);
+ $("quickData").onclick=()=>{const open=document.body.classList.toggle("quick-expanded");$("quickData").textContent=open?"상세 접기":"상세 데이터";$("quickData").setAttribute("aria-expanded",String(open));if(open)renderAll()};
+ showScreen("home");
+}
+init();
+</script>
+</body>
+</html>
